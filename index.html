@@ -1106,6 +1106,122 @@ dialog.ctrl .tools{display:flex}
 
 
 /* END LIBRARY CSS */
+/* FINALE CSS */
+/* Final standings. Distances use the width of the scene so the podium scales as one unit. */
+#root.awards{padding:0;display:grid;place-items:center;overflow:hidden;min-height:100svh}
+#root.awards:before{background-size:cover;background-position:center bottom}
+#root.awards:after{background:radial-gradient(ellipse at 50% 47%,#30153d66 18%,#170e2f42 76%,#170921a8),linear-gradient(#130b25d9,#14092780 62%,#2409192e 80%,#290b20a8);animation:dimHall 1.15s ease-out both}
+.finalWrap{width:min(100%,177.777svh);container-type:inline-size;position:relative;isolation:isolate}
+.finalScene{height:56.25cqw;position:relative}
+.finalTitle{position:absolute;z-index:5;inset:1.04cqw 0 auto;height:7.7cqw;display:grid;place-items:center;font:400 6.05cqw/1.2 Poster,serif;color:#fff4ce;text-shadow:0 .038em #ffcd73,.013em .07em #8e3c18,.023em .098em #471b2b,0 .085em .16em #1d0b1c;paint-order:stroke fill;-webkit-text-stroke:.055em #522130}
+.finalTitle h1,.finalTitle .bravo{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:.22em;margin:0;font:inherit;width:100%;min-width:0}
+.finalTitle :is(h1,.bravo):before,.finalTitle :is(h1,.bravo):after{content:'';flex:none;width:1.35em;height:.69em;background:linear-gradient(112deg,#f19234,#ffe769,#fff4b7);clip-path:polygon(0 53%,58% 49%,44% 15%,65% 42%,79% 0,85% 35%,100% 44%,85% 56%,81% 94%,70% 59%,44% 88%,58% 56%);filter:drop-shadow(0 0 .11em #ffb537)}
+.finalTitle :is(h1,.bravo):after{transform:scaleX(-1)}
+.finalTitle h1{animation:titleIn .6s both,titleOut .35s calc(var(--win) - .55s) forwards}
+.bravo{animation:celebrate .7s calc(var(--win) - .19s) both}
+.bravo span{display:block;max-width:70%;white-space:nowrap;line-height:1.18}
+.podium{position:absolute;inset:auto 0 7.65cqw;display:flex;justify-content:center;align-items:flex-end;isolation:isolate}
+.onlyMedals .podium{bottom:4.7cqw}
+.prize{--lift:13.9cqw;--size:16.5cqw;--light:255,177,106;position:relative;width:min(25.6cqw,calc(93cqw / var(--count)));flex:none;height:var(--lift);margin:0 -.14cqw;pointer-events:none}
+.prize.place2{--lift:16.25cqw;--size:17.2cqw;--light:197,226,255}
+.prize.place1{--lift:19.1cqw;--size:19.1cqw;--light:255,221,117;top:.82cqw}
+.onlyMedals .prize{height:calc(var(--lift) + 1.25cqw)}
+.prizeLift{position:absolute;inset:0;animation:raisePrize .88s cubic-bezier(.15,.83,.3,1) calc(var(--at) + .11s) both;z-index:1}
+.place1 .prizeLift{z-index:3}
+.prizeLift:before{position:absolute;content:'';z-index:-1;inset:auto -12% -10%;height:26%;background:radial-gradient(ellipse,#1c0716c9 18%,transparent 70%)}
+.limelight{position:absolute;bottom:86%;width:112%;left:-6%;height:76cqw;z-index:-1;transform-origin:50% 100%;transform:skewX(calc(var(--tilt)*-8deg));animation:lightOn .69s var(--at) both;filter:blur(.46cqw)}
+.limelight div{height:100%;clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);background:linear-gradient(90deg,rgba(var(--light),.52),rgba(var(--light),.26) 13%,rgba(var(--light),.46) 46%,rgba(var(--light),.5) 52%,rgba(var(--light),.28) 90%,rgba(var(--light),.6)),linear-gradient(#fffef2,#fff7ce66 35%,#fff5ce00 97%)}
+.limelight:after{content:'';position:absolute;inset:auto -32% -10%;height:49%;background:radial-gradient(ellipse,rgba(var(--light),.96),rgba(var(--light),.43) 32%,transparent 69%)}
+.place1 .limelight:before{content:'';position:absolute;inset:auto -39% -16%;aspect-ratio:1;background:repeating-conic-gradient(#fff7ac82 0deg,transparent 6deg 15deg);mask-image:radial-gradient(#000 12%,transparent 67%);animation:lightOn .62s var(--win) both}
+.prize .rostrum{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 .3cqw .13cqw #35111d88)}
+.awardCat{position:absolute;width:min(95%,var(--size));aspect-ratio:1;bottom:87.4%;left:50%;transform:translateX(-50%);z-index:1}
+.awardCat canvas{display:block;width:100%;height:100%;filter:drop-shadow(0 .18cqw .09cqw #41122288)}
+.awardCat:before{position:absolute;content:'';inset:auto -12% -5%;height:15%;background:radial-gradient(ellipse,#5f2312ac 15%,transparent 69%)}
+.awardCat .cat{position:absolute;inset:auto 12% 1%;width:76%;border-radius:50%;height:auto}
+.awardCat.painted .cat{display:none}
+.awardMedal{position:absolute;z-index:2;left:50%;top:24.5%;width:min(58%,11cqw);height:auto;transform:translate(-50%,-50%);filter:drop-shadow(0 .16cqw .08cqw #3b1424a1)}
+.place1 .awardMedal{width:min(68%,14cqw)}
+.place2 .awardMedal{width:min(62%,12cqw)}
+.awardLabel{position:absolute;inset:40% 7% 9%;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.05;font-size:2.39cqw;color:#fff6de;font-weight:1000;text-shadow:0 .11em .04em #390d21a6;gap:.24cqw}
+.awardLabel bdi{white-space:nowrap;max-width:100%}
+.awardLabel strong{color:#ffd093;font-size:1.2em;font-weight:1000;font-variant-numeric:tabular-nums}
+.place2 .awardLabel strong{color:#e0f6ff}
+.place1 .awardLabel{font-size:2.96cqw}
+.place1 .awardLabel strong{color:#ffdf72}
+.diadem{position:absolute;width:37%;margin-left:-18.5%;transform-origin:50% 100%}
+.crownDrop{animation:dropCrown .85s calc(var(--win) - .55s) both;transform-origin:center bottom}
+.crownDrop svg{width:100%;height:auto;filter:drop-shadow(0 .12cqw .05cqw #4b1818a6)}
+.crownDrop i{display:block;position:absolute;top:-6%;right:-10%;width:38%;aspect-ratio:1;background:#fffbd3;clip-path:polygon(50% 0,60% 37%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 37%);animation:polish 2.85s var(--win) infinite both}
+.finalTable{display:flex;position:absolute;bottom:1.2cqw;left:0;right:0;justify-content:center;gap:1cqw;padding:0;margin:0;list-style:none}
+.finalTable li{display:flex;position:relative;align-items:center;justify-content:center;gap:.65em;padding:.35em .88em .35em .48em;border-radius:4em;background:linear-gradient(125deg,#391730fa,#5b1d30fa);box-shadow:inset 0 0 0 .1cqw #ffc472,0 .23cqw .07cqw #341020;color:#fff3ce;line-height:1.2;font-size:1.61cqw;font-weight:900;animation:titleIn .54s var(--at) both;min-width:0}
+.finalTable b{font-size:1em;font-weight:1000;min-width:1.72em;line-height:1.72;background:#2e0c1c;border-radius:50%;color:#ffc984}
+.finalTable .cat{width:1.82em;box-shadow:none}
+.finalTable strong{color:#ffda72;font-weight:1000;font-size:1.12em;white-space:nowrap}
+.finalTable bdi{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.finalTable small{color:#8bf1dc}
+.ribbons{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.finalExit{display:flex;align-items:center;gap:12px;position:absolute;right:1.45vw;top:max(1.7vw,env(safe-area-inset-top));z-index:6}
+.finalExit .pill,.finalExit .btn{font-size:clamp(13px,1.35vw,22px);min-height:2.5em;padding:.54em .96em}
+@media(min-aspect-ratio:6/5){
+ #root.awards:has(.finalExit) .bravo span{max-width:58%}
+ .finalExit:has(.pill){top:1.4vw;flex-direction:column-reverse;align-items:flex-end}
+ #root.awards:has(.finalExit .pill) .bravo span{max-width:46%}
+ .finalExit .pill{min-width:2.5em;height:2.5em}
+ .finalTable :is(.place1,.place2,.place3){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0}
+ .finalWrap:has(.prize:nth-child(5)) .awardLabel strong{font-size:2.35cqw}
+}
+@media not all and (min-aspect-ratio:6/5){
+ #root.awards{padding:max(15px,env(safe-area-inset-top)) 0 max(20px,env(safe-area-inset-bottom));gap:22px;align-content:center}
+ .finalWrap{width:min(100%,69svh);max-width:740px}
+ .finalScene{height:74cqw}
+ .finalTitle{height:13cqw;font-size:10cqw}
+ .bravo span{max-width:62%}
+ .podium,.onlyMedals .podium{bottom:4cqw}
+ .prize{width:min(32.8cqw,calc(97cqw / var(--count)));--lift:15cqw;--size:25cqw}
+ .prize.place2{--lift:19cqw;--size:26cqw}
+ .prize.place1{--lift:24cqw;--size:30cqw}
+ .prize .awardMedal{top:56%;width:min(86%,23cqw)}
+ .prize.place1 .awardMedal{width:min(90%,31cqw)}
+ .limelight{height:105cqw;filter:blur(.8cqw)}
+ .awardLabel{display:none}
+ .finalTable{position:relative;display:grid;grid-template-columns:100%;margin:1cqw auto 0;bottom:auto;width:91%;gap:clamp(5px,1.9cqw,12px)}
+ .finalTable li{font-size:clamp(15px,min(4.65cqw,2.44svh),26px);gap:.6em;min-height:2.86em;justify-content:start;padding:.32em .76em .32em .44em;box-shadow:inset 0 0 0 1.4px #ffc472,0 2px 0 #361122}
+ .finalTable li.place1{background:linear-gradient(110deg,#ffcd69,#fff3c9,#ffce76);color:#4b1823}
+ .finalTable li.place1 :is(strong,small){color:#822539}
+ .finalTable li.place2 b{background:#dcecff;color:#1b3653}
+ .finalTable li.place3 b{background:#ffbc83;color:#662412}
+ .finalTable .ownPlace{outline:2px solid #8bf1dc;outline-offset:1px}
+ .finalTable strong{margin-left:auto}
+ .finalExit{position:relative;inset:auto}
+ .finalExit .pill,.finalExit .btn{font-size:17px}
+ .finalExit .pill{padding:0;min-width:2.55em;height:2.55em}
+}
+@media(max-height:745px) and (max-aspect-ratio:6/5){
+ #root.awards{gap:12px;padding:8px 0 max(12px,env(safe-area-inset-bottom))}
+ .finalWrap:has(.finalTable li:nth-child(6)){width:min(100%,54svh)}
+ .finalTable{gap:5px}
+ .finalTable li{min-height:2.68em}
+ .finalExit .btn{font-size:16px}
+}
+@media(min-aspect-ratio:6/5) and (max-width:1050px){
+ .finalExit .btn{position:relative;width:3.1em;height:3.1em;overflow:hidden;text-indent:-100vw;gap:0;white-space:nowrap;justify-content:flex-end}
+ .finalExit .btn svg{position:absolute;left:calc(50% - .64em)}
+ .finalExit:has(.pill){top:1.55vw;gap:7px;align-items:center}
+}
+@keyframes dimHall{from{opacity:1;background-color:#100626}to{opacity:1}}
+@keyframes titleIn{from{opacity:0;transform:translateY(.6em)}to{opacity:1;transform:none}}
+@keyframes titleOut{to{opacity:0;transform:translateY(-.33em)}}
+@keyframes celebrate{0%{opacity:0;transform:scale(.62)}65%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:none}}
+@keyframes lightOn{0%{opacity:0}32%{opacity:1}59%{opacity:.7}100%{opacity:1}}
+@keyframes raisePrize{0%{opacity:0;transform:translateY(60%) scale(.91)}48%{opacity:1}80%{transform:translateY(-3%)}100%{opacity:1;transform:none}}
+@keyframes dropCrown{0%{opacity:0;transform:translateY(-180%) rotate(18deg)}26%{opacity:1}65%{transform:translateY(2%) rotate(-3deg)}82%{transform:translateY(-15%) rotate(4deg)}100%{transform:none;opacity:1}}
+@keyframes polish{0%,30%,100%{opacity:0;transform:rotate(-50deg) scale(0)}12%{opacity:1;transform:rotate(0) scale(1.24)}25%{opacity:1;transform:rotate(36deg) scale(.6)}}
+@media(prefers-reduced-motion:reduce){
+ #root.awards:after,#root.awards *{animation:none}
+ .finalTitle h1,.crownDrop i{display:none}
+}
+
+/* END FINALE CSS */
 .qrpart .code{font-size:clamp(28px,min(3.35vw,5.9vh),50px);letter-spacing:.085em;margin-right:-.085em;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.qrpart .code{font-size:28px}}
 </style><body><main id="root"></main><div role="status" id="toast"></div><script>//---------------------------------------------------------------------
@@ -4443,8 +4559,188 @@ function create(el,players,style,topic,cost,counter,act=null){
  const loaded=ready(n,ctr.map(s=>s.cat)).then(()=>{okay=true;draw(0,state)});
  return {draw,loaded,flag,prompt}
 }
-return {create,ready,pose,reduce,castMotion,clip,span,winterLights,portrait,places,picker,setPlace,get place(){return place}}
+function prizeSheet(id){return {image:load(hallFiles[1+id]),marks:marks[id]}}
+return {prizeSheet,create,ready,pose,reduce,castMotion,clip,span,winterLights,portrait,places,picker,setPlace,get place(){return place}}
 })();
+/* FINALE */
+// The same ceremony runs on the hall display, the host's remote and each phone.
+const finale=(()=>{
+ const step=1640,firstLight=430,coronation=1710;
+ function standings(players){
+  const sorted=players.slice().sort((a,b)=>b.score-a.score);
+  let rank;
+  return sorted.map(({cat,name,score},i)=>{
+   if(!i||score!==sorted[i-1].score)rank=i+1;
+   return {cat,name,score,rank}
+  })
+ }
+ function plinth(p){
+  const id='trim'+p.cat;
+  const [ink,shade,main,high,flash,velvet,edge]=[
+   ['#692a11','#a44812','#ffad25','#ffdc6b','#fffbc7','#b51d36','#550e26'],
+   ['#20334b','#506682','#9fb3d0','#d3e2ef','#ffffff','#24707e','#112e46'],
+   ['#63231c','#893416','#de773a','#ffb278','#ffe4a8','#994034','#4a162a']
+  ][p.rank-1];
+  function metal(name,...colors){
+   return '<linearGradient id="'+id+name+'">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+  }
+  const trim='url(#'+id+'t)',surface='url(#'+id+'v)',medal='url(#'+id+'m)';
+  // Curved lacquered front, rolled metal rims and a pool of light on the lid.
+  return '<svg class="rostrum" viewBox="0 0 400 280" preserveAspectRatio="none" aria-hidden="true"><defs>'+
+   metal('t',shade,high,flash,main,high,flash,main,shade,high,shade)+
+   metal('v',edge,velvet,velvet,edge)+metal('m',main,high,flash,main)+'</defs>'+
+   '<g stroke="'+ink+'" stroke-width="3">'+
+   '<path fill="'+trim+'" d="M5 231h390v18C395 287 5 287 5 249Z"/>'+
+   '<path fill="'+surface+'" d="M12 43h376v191C388 272 12 272 12 234Z"/>'+
+   '<path d="M14 223C14 262 386 262 386 223M24 50V225M376 50V225" fill="none" stroke="'+high+'" stroke-width="2" opacity=".8"/>'+
+   '<path fill="'+trim+'" d="M4 35h392v15C396 96 4 96 4 50Z"/>'+
+   '<ellipse cx="200" cy="35" rx="196" ry="33" fill="'+trim+'"/>'+
+   '<ellipse cx="200" cy="34" rx="183" ry="26" fill="'+high+'"/>'+
+   '<ellipse stroke="none" cx="200" cy="32" rx="175" ry="21" fill="'+flash+'"/>'+
+   '</g></svg>'+
+   '<svg class="awardMedal" viewBox="0 0 240 102" aria-hidden="true">'+
+   '<g fill="'+medal+'" stroke="'+ink+'" stroke-width="2.5" stroke-linejoin="round">'+
+   [1,-1].map(s=>'<g transform="translate('+(s===1?0:240)+' 0) scale('+s+' 1)">'+
+   '<path d="M93 78Q45 84 19 43Q36 42 46 58Q41 44 49 34Q61 45 60 63Q60 52 71 44Q77 54 74 68L98 72Z"/>'+
+   '<path d="M80 76Q62 69 44 73Q62 89 80 76Z"/>'+
+   '<path d="M19 54L14 38L0 33L14 28L19 12L24 28L38 33L24 38Z" stroke="none" transform="translate(0 11) scale(.66)"/>'+
+   '</g>').join('')+
+   '<circle cx="120" cy="51" r="48" fill="'+trim+'"/><circle cx="120" cy="51" r="39" stroke="'+shade+'" fill="'+medal+'"/>'+
+   '<path d="M86 46A35 35 0 0 1 152 39" fill="none" stroke="'+flash+'" stroke-width="4" stroke-linecap="round"/></g>'+
+   '<text x="120" y="74" text-anchor="middle" fill="'+ink+'" stroke="'+flash+'" stroke-width="4" paint-order="stroke" font-family="N,sans-serif" font-size="63" font-weight="1000">'+p.rank+'</text></svg>'
+ }
+ function crown(p){
+  // Head anchor (from the feet) and angle, specific to each sitting pose.
+  const [dx,dy,angle]=[[0,226,-2],[24,216,-11],[23,200,-10],[24,201,-8],[13,216,1],[9,205,-10]][p.cat];
+  const id='crown'+p.cat;
+  return '<div class="diadem" style="left:'+(50+dx/2.8)+'%;bottom:'+(dy/2.8)+'%;transform:rotate('+angle+'deg)">'+
+  '<div class="crownDrop"><svg viewBox="0 0 120 90" aria-hidden="true"><defs>'+
+  '<linearGradient id="'+id+'" x2="0.85" y2="0.5"><stop stop-color="#fffad0"/><stop offset=".2" stop-color="#ffbe30"/><stop offset=".43" stop-color="#fff68a"/><stop offset=".72" stop-color="#ffb519"/><stop offset="1" stop-color="#ce6311"/></linearGradient>'+
+  '</defs><g stroke="#64240f" stroke-width="3.3" stroke-linejoin="round" fill="url(#'+id+')">'+
+  '<path fill="#ad1433" d="M15 39Q27 12 46 26Q60 9 75 26Q95 14 105 39L98 70H22Z"/>'+
+  '<path d="M9 29Q44 65 60 11Q78 64 111 29L98 73Q60 85 22 73Z"/>'+
+  '<path d="M21 63Q60 73 99 63Q106 69 100 79Q61 92 20 79Q14 71 21 63Z"/>'+
+  '<circle cx="10" cy="28" r="7"/><circle cx="110" cy="28" r="7"/>'+
+  '<path d="M60 2L64 10L73 12L66 18L67 27L60 23L52 27L54 18L47 12L56 10Z"/>'+
+  '<path d="M60 37L71 51L60 64L49 51Z" fill="#ef1233"/>'+
+  '<circle fill="#279786" cx="30" cy="54" r="5"/><circle fill="#279786" cx="90" cy="54" r="5"/>'+
+  '<path d="M25 69Q51 76 77 72M57 50L60 46" stroke="#fff9bc" stroke-linecap="round" fill="none" stroke-width="4"/></g></svg><i></i></div></div>'
+ }
+ function score(p){return p.score.toLocaleString('ru-RU').replace('-','−')}
+ function podium(p,delay,slot){
+  return '<section class="prize place'+p.rank+'" style="--at:'+delay+'ms;--tilt:'+slot+'">'+
+   '<div class="limelight"><div></div></div>'+
+   '<div class="prizeLift">'+plinth(p)+
+    '<div class="awardCat" data-cat="'+p.cat+'">'+cat(p.cat)+'<canvas width="280" height="280"></canvas>'+(p.rank===1?crown(p):'')+'</div>'+
+    '<div class="awardLabel"><bdi>'+esc(p.name)+'</bdi><strong>'+score(p)+'</strong></div>'+
+   '</div></section>'
+ }
+ function row(p,delay){
+  return '<li class="place'+p.rank+(p.cat===role?' ownPlace':'')+'" style="--at:'+delay+'ms">'+
+   '<b>'+p.rank+'</b>'+cat(p.cat)+'<bdi>'+esc(p.name)+'</bdi>'+(p.cat===role?'<small>Вы</small>':'')+'<strong>'+score(p)+'</strong></li>'
+ }
+ // Reuse the game's 24 fps cels without drawing the buzzers on the podium.
+ function perform(el,delay){
+  const start=performance.now(),id=Number(el.dataset.cat),cv=el.querySelector('canvas'),g=cv.getContext('2d');
+  const {image,marks:[X,Y,anchors,bases]}=InkStage.prizeSheet(id);
+  let frame=-1;
+  function paint(f){
+   if(frame===f)return;
+   frame=f;
+   const c=f%4,r=f>>2,w=X[c+1]-X[c],h=Y[r+1]-Y[r];
+   g.clearRect(0,0,280,280);
+   g.drawImage(image,X[c],Y[r],w,h,140+X[c]-anchors[c],277+Y[r]-bases[r],w,h)
+  }
+  image.decode().then(()=>{
+   if(!el.isConnected)return;
+   paint(0);el.classList.add('painted');
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   function act(){
+    if(!cv.isConnected)return;
+    const time=performance.now()-start-delay;
+    if(time<370){setTimeout(act,370-time);return}
+    const n=Math.floor((time-370)*24/1000);
+    if(n<InkStage.span(id,'cheer'))paint(InkStage.clip(id,'cheer',n)[1]);
+    else{
+     const cycle=92+id*9,t=(n+id*13)%cycle;
+     if(t>=8){paint(0);setTimeout(act,(cycle-t)*1000/24);return}
+     paint(InkStage.clip(id,'blink',t)[1])
+    }
+    requestAnimationFrame(act)
+   }
+   act()
+  }).catch(()=>{}) // A cached portrait remains visible if the larger sheet is unavailable.
+ }
+ function confetti(canvas,at){
+  const g=canvas.getContext('2d'),colors=['#ffdb68','#fff1ad','#f75b70','#61e8d1','#ff9843','#fffbe7'];
+  const pieces=Array.from({length:164},(_,i)=>({
+   side:i%2,t:Math.random()*.55,x:.04+Math.random()*.19,vx:.03+Math.random()*.39,vy:.74+Math.random()*.48,
+   phase:Math.random()*6.28,size:5+Math.random()*6,color:colors[i%colors.length]
+  }));
+  function fire(){
+   if(!canvas.isConnected)return;
+   const w=canvas.width=Math.min(1920,canvas.clientWidth*devicePixelRatio),h=canvas.height=w*canvas.clientHeight/canvas.clientWidth;
+   const start=performance.now();
+   function draw(now){
+    if(!canvas.isConnected)return;
+    const sec=(now-start)/1000;
+    g.clearRect(0,0,w,h);
+    if(sec>3.9){canvas.remove();return}
+    for(const a of pieces){
+     const t=sec-a.t;if(t<0)continue;
+     const spin=a.phase+t*7;
+     const travel=a.x+a.vx*(1-Math.exp(-t*1.6))+.022*Math.sin(spin*.63);
+     const y=.86-a.vy*t+.41*t*t;
+     if(y>1.1)continue;
+     g.save();g.translate((a.side?travel:1-travel)*w,y*h);
+     g.rotate(a.phase+t*3);g.scale(Math.cos(spin)*w/1350,w/1350);
+     g.fillStyle=a.color;g.fillRect(-a.size*.5,-a.size,a.size,1.9*a.size);g.restore()
+    }
+    requestAnimationFrame(draw)
+   }
+   requestAnimationFrame(draw)
+  }
+  setTimeout(fire,at)
+ }
+ function fit(scene){
+  for(const name of scene.querySelectorAll('.awardLabel bdi,.bravo span')){
+   if(!name.clientWidth)continue;
+   name.style.fontSize='';
+   if(name.scrollWidth>name.clientWidth){
+    name.style.fontSize=parseFloat(getComputedStyle(name).fontSize)*name.clientWidth/name.scrollWidth*.97+'px'
+   }
+  }
+ }
+ function show(r){
+  activeStage=null;
+  if(root.classList.contains('awards')&&root.classList.contains('audience')===audience())return;
+  const list=standings(r.players),medals=list.filter(p=>p.rank<=3);
+  const ranks=[...new Set(medals.map(p=>p.rank))].reverse();
+  const delay=p=>firstLight+step*ranks.indexOf(p.rank);
+  const winners=medals.filter(p=>p.rank===1),sides=medals.slice(winners.length);
+  const ordered=[...sides.filter((_,i)=>!(i%2)).reverse(),...winners,...sides.filter((_,i)=>i%2)];
+  const moment=firstLight+step*(ranks.length-1)+coronation;
+  const title=winners.length===1?'Браво, '+esc(winners[0].name)+'!':'Общая победа!';
+  const exit=audience()?'':role==='presenter'?btn('remoteSettings','dots','','pill','aria-label="Настройки пульта"')+btn('closeRoom','back','Закрыть комнату','btn light'):btn(role==='host'?'quit':'home','back','В меню','btn light');
+  const fields='--win:'+moment+'ms;--count:'+ordered.length;
+  display('awards'+(audience()?' audience':''),'<div class="finalWrap" style="'+fields+'">'+
+   '<div class="finalScene'+(list.length===medals.length?' onlyMedals':'')+'">'+
+   '<header class="finalTitle"><h1>Итоги игры</h1><div class="bravo"><span>'+title+'</span></div></header>'+
+   '<div class="podium" aria-hidden="true">'+ordered.map((p,i)=>podium(p,delay(p),Math.sign(i-(ordered.length-1)/2))).join('')+'</div>'+
+   '</div><ol class="finalTable" aria-label="Итоговые места и очки">'+
+    list.map(p=>row(p,p.rank<=3?delay(p)+420:moment+180)).join('')+
+   '</ol></div><canvas class="ribbons" aria-hidden="true"></canvas>'+(exit?'<div class="finalExit">'+exit+'</div>':''));
+  window.scrollTo(0,0);
+  const scene=root.querySelector('.finalScene');
+  scene.querySelectorAll('.awardCat').forEach((el,i)=>perform(el,delay(ordered[i])));
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti(root.querySelector('.ribbons'),moment);
+  document.fonts.ready.then(()=>{if(scene.isConnected)fit(scene)})
+ }
+ window.addEventListener('resize',()=>{const scene=root.querySelector('.finalScene');if(scene)fit(scene)});
+ return show
+})();
+
+/* END FINALE */
 
 let activeStage=null,hallStart=0,hallTurn="";
 let inkStyle=+new URLSearchParams(location.search).get('art');
@@ -4455,7 +4751,7 @@ const roundTopics=r=>[...new Set(r.rounds[r.round-1].map(topicFor))];
 function audience(){
  return role==='host'&&!!room?.paired
 }
-function remoteScores(r,end=false){
+function remoteScores(r){
  const people=r.players.slice().sort((a,b)=>b.score-a.score);
  const rows=people.map(p=>{
   const canBuzz=p.test&&r.phase==='ask'&&!r.timedOut&&r.first==null&&!r.miss.includes(p.cat);
@@ -4464,7 +4760,7 @@ function remoteScores(r,end=false){
   const mark=p.test&&r.phase==='lobby'?'<small class="testMark">Тест</small>':'';
   return '<div class="scoreRow'+(r.first===p.cat?' current':'')+'">'+cat(p.cat)+name+mark+score+'</div>'
  });
- return '<section class="remoteScores'+(end?' finalScores':'')+'">'+rows.join('')+'</section>'
+ return '<section class="remoteScores">'+rows.join('')+'</section>'
 }
 function remoteRound(r){
  if(r.introUntil)return tiles(r,true)+btn('skipIntro','play','Перейти к табло','btn light mainRemote')+remoteScores(r);
@@ -4497,7 +4793,6 @@ function remoteScreen(r){
  if(r.phase==='lobby'){
   body='<section class="remoteLobby"><h2>Игроки · '+n+' из 6</h2><p>'+(r.players.some(p=>p.test)?'Во время вопроса нажмите на имя с молнией, чтобы ответить за тестового игрока.':n?'Можно начинать, когда все в сборе.':'Попросите игроков отсканировать QR-код на большом экране.')+'</p>'+remoteScores(r)+testToggle(r)+btn('start','play','Начать игру','btn light mainRemote',n?'':'disabled')+'</section>'
  }else if(r.phase==='board')body=remoteRound(r);
- else if(r.phase==='end')body='<section class="remoteLobby"><h2>Итоги игры</h2>'+remoteScores(r,true)+btn('closeRoom','back','Закрыть комнату','btn light mainRemote')+'</section>';
  else body=remoteQuestion(r);
  const title=r.current==null?'Ведущий':'Раунд '+r.round+' · '+(r.turn+1)+' / '+r.ids.length;
  const header='<div class="remoteHead"><div class="remoteBrand">Свояк</div><div class="remoteMeta"><b>'+title+'</b><small>Комната '+r.code+'</small></div>'+btn('remoteSettings','dots','','remoteSettings','aria-label="Настройки пульта"')+'</div>';
@@ -4533,7 +4828,6 @@ function remoteSettings(){
 async function pairedAction(a){
  if(a==='remoteSettings')return remoteSettings();
  const snapshot=room,session=token;
- if(a==='finish'&&!confirm('Завершить игру и показать итоговый счёт? Оставшиеся вопросы будут пропущены.'))return;
  if(a==='closeRoom'&&!confirm('Закрыть комнату для всех?'))return;
  if(a==='releasePhone'&&!confirm('Отключить пульт и вернуть кнопки на компьютер?'))return;
  busy=true;
@@ -4862,7 +5156,8 @@ function playInk(i,q,reveal,leader){
  if(!audience()){
  const ctrl=room.introUntil?btn('skipIntro','play','Перейти к табло','btn light'):board?roundControls(room):reveal?btn('next','play',nextTitle(room),'btn light'):(leader?btn('yes','ok','Верно','btn light')+btn('no','close','Мимо −'+cost):btn('reveal','','Ответ для всех','pill wide'))+peekBtn();
  const stylePicker='<select aria-label="Стиль игры" class="stylePicker">'+[12,13,14].map((n,j)=>'<option value="'+n+'" '+(n===inkStyle?'selected':'')+'>'+['Мультфильм','Пиксели','Открытка'][j]+'</option>').join('')+'</select>';
- $('.ctrl').innerHTML='<b>Пульт ведущего</b>'+btn('hideCtrl','close','','pill','aria-label="Скрыть пульт"')+btn('quit','back','Завершить','link')+ctrl+privateButton()+(extra?'':stylePicker)+(inkStyle===12?InkStage.picker():'')+toolsBar();
+ const results=(board||reveal)&&!room.introUntil&&!room.opening?btn('finish','star','Итоги игры','pill'):'';
+ $('.ctrl').innerHTML='<b>Пульт ведущего</b>'+btn('hideCtrl','close','','pill','aria-label="Скрыть пульт"')+btn('quit','back','Закрыть комнату','link')+results+ctrl+privateButton()+(extra?'':stylePicker)+(inkStyle===12?InkStage.picker():'')+toolsBar();
  if(!extra)document.querySelector('.stylePicker:not(.picker)').onchange=e=>{inkStyle=+e.target.value;render()};
  }
  el.classList.toggle('selecting',board);
@@ -4959,6 +5254,7 @@ function lobby(){
 }
 function render(){
  syncDesk();
+ if(room.phase==='end')return finale(room);
  if(room.phase==='board'&&role==='host')for(const q of room.rounds[room.round-1]){
   if(!visualOnly(q)||room.played.includes(q)||document.querySelector('link[data-rebus="'+q+'"]'))continue;
   const preload=document.createElement('link');preload.rel='preload';preload.as='image';preload.fetchPriority='low';
@@ -4970,10 +5266,6 @@ if(role==='presenter'){
  if(room.phase==='lobby')return lobby();
  clocks();
  const host=role==='host',me=room.players.find(p=>p.cat===role),leader=room.players.find(p=>p.cat===room.first);
- if(room.phase==='end'){
-  const ranks=room.players.slice().sort((a,b)=>b.score-a.score);
-  return display(audience()?'ending audience':'ending',smallLogo()+'<div class="pane"><h2>Итоги игры</h2>'+people(ranks,true)+(audience()?'':btn(host?'quit':'home','back','В меню','btn light'))+'</div>')
- }
  if(room.phase==='board')return host?playInk(null,null,false,null):phoneBoard(me);
  const i=room.current,q=deck[i],reveal=room.phase==='reveal';
  if(host)return playInk(i,q,reveal,leader);
@@ -5141,6 +5433,7 @@ function sample(name,id){closeDesk();clockDelta=0;hallTurn='';activeStage=null;
 function refreshSample(){room=view(localGame,role);render()}
 async function action(a,b){
  if(busy)return;
+ if(a==='finish'&&!confirm('Завершить игру и показать награждение? Оставшиеся вопросы будут пропущены.'))return;
  if(role==='presenter'||audience()&&/^tile\d+$/.test(a))return pairedAction(a);
  if(a==='private')return privatePanel();
  if(a==='home')return logout();
