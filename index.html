@@ -4609,9 +4609,18 @@ const finale=(()=>{
    '<path d="M86 46A35 35 0 0 1 152 39" fill="none" stroke="'+flash+'" stroke-width="4" stroke-linecap="round"/></g>'+
    '<text x="120" y="74" text-anchor="middle" fill="'+ink+'" stroke="'+flash+'" stroke-width="4" paint-order="stroke" font-family="N,sans-serif" font-size="63" font-weight="1000">'+p.rank+'</text></svg>'
  }
+ // Crown anchors in the 280px cel, measured from the feet. Follow the head on bows and paw lifts.
+ const heads=[[0,226,-2],[24,216,-11],[23,200,-10],[24,201,-8],[13,216,1],[9,205,-10]];
+ const headOffsets=[
+  {4:[0,-1],5:[0,-1]},
+  {12:[-2,1],13:[-7,1],14:[-9,1]},
+  {12:[-1,5],13:[-6,9],14:[-8,11]},
+  {12:[-4,-4],13:[-4,2],14:[-3,13],15:[-1,19]},
+  {4:[-5,0],5:[-5,0],6:[-5,0]},
+  {4:[-4,-4],5:[-4,-4],6:[-4,-4],12:[-4,-9]}
+ ];
  function crown(p){
-  // Head anchor (from the feet) and angle, specific to each sitting pose.
-  const [dx,dy,angle]=[[0,226,-2],[24,216,-11],[23,200,-10],[24,201,-8],[13,216,1],[9,205,-10]][p.cat];
+  const [dx,dy,angle]=heads[p.cat];
   const id='crown'+p.cat;
   return '<div class="diadem" style="left:'+(50+dx/2.8)+'%;bottom:'+(dy/2.8)+'%;transform:rotate('+angle+'deg)">'+
   '<div class="crownDrop"><svg viewBox="0 0 120 90" aria-hidden="true"><defs>'+
@@ -4639,9 +4648,23 @@ const finale=(()=>{
   return '<li class="place'+p.rank+(p.cat===role?' ownPlace':'')+'" style="--at:'+delay+'ms">'+
    '<b>'+p.rank+'</b>'+cat(p.cat)+'<bdi>'+esc(p.name)+'</bdi>'+(p.cat===role?'<small>Вы</small>':'')+'<strong>'+score(p)+'</strong></li>'
  }
- // Reuse the game's 24 fps cels without drawing the buzzers on the podium.
- function perform(el,delay){
+ // Cel number and exposure in frames at 24 fps. Each clip starts and ends at rest.
+ const exposures=steps=>steps.flatMap(([cel,frames])=>Array(frames).fill(cel));
+ const blink=exposures([[1,2],[2,1],[3,4],[2,1],[1,2]]);
+ const slowBlink=exposures([[1,3],[2,2],[3,6],[2,2],[1,3]]);
+ const quickBlink=[1,2,3,3,3,2,1];
+ const doubleBlink=[...quickBlink,0,0,0,0,0,...quickBlink];
+ const gestures=[
+  [[4,3],[5,11],[4,3]],                    // British shorthair looks up
+  [[12,3],[13,3],[14,7],[13,3],[12,3]],    // Snowball smiles
+  [[12,3],[13,3],[14,6],[13,3],[12,3]],    // Ginger raises both paws
+  [[12,2],[13,2],[14,3],[15,6],[14,3],[13,2],[12,2]], // Felix bows
+  [[4,3],[5,3],[6,6],[5,3],[4,3]],         // Toffee offers a paw
+  [[4,2],[5,2],[6,2],[12,5],[6,2],[12,4],[6,2],[5,2],[4,2]] // Busya waves
+ ].map(exposures);
+ function perform(el,delay,peer){
   const start=performance.now(),id=Number(el.dataset.cat),cv=el.querySelector('canvas'),g=cv.getContext('2d');
+  const hat=el.querySelector('.diadem');
   const {image,marks:[X,Y,anchors,bases]}=InkStage.prizeSheet(id);
   let frame=-1;
   function paint(f){
@@ -4650,22 +4673,45 @@ const finale=(()=>{
    const c=f%4,r=f>>2,w=X[c+1]-X[c],h=Y[r+1]-Y[r];
    g.clearRect(0,0,280,280);
    g.drawImage(image,X[c],Y[r],w,h,140+X[c]-anchors[c],277+Y[r]-bases[r],w,h)
+   if(hat){
+    const [x,y]=headOffsets[id][f]||[0,0];
+    hat.style.left=50+(heads[id][0]+x)/2.8+'%';
+    hat.style.bottom=(heads[id][1]-y)/2.8+'%'
+   }
   }
   image.decode().then(()=>{
    if(!el.isConnected)return;
    paint(0);el.classList.add('painted');
-   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+   if(reduced.matches)return;
+   const cheerAt=start+delay+370,cheerFrames=InkStage.span(id,'cheer');
+   // Stagger tied players too. The idle loop continues after the spotlights and confetti finish.
+   let next=cheerAt+cheerFrames*1000/24+540+peer*510+id*57;
+   let turn=0,clip=null;
+   function idle(){
+    if(!cv.isConnected)return;
+    if(reduced.matches){paint(0);return}
+    const now=performance.now();
+    if(now<next){setTimeout(idle,next-now);return}
+    if(!clip){
+     next=now;
+     const pose=turn%4===2,slow=(turn+id)%3===0;
+     clip=pose?gestures[id]:slow?slowBlink:(turn+id)%5===3?doubleBlink:blink
+    }
+    const tick=Math.floor((now-next)*24/1000);
+    if(tick<clip.length){paint(clip[tick]);requestAnimationFrame(idle);return}
+    paint(0);clip=null;turn++;
+    // Vary the pauses without running animation frames while the cat is sitting still.
+    const pause=[2180,1800,1450,2120,1650,1520][id]+Math.random()*820;
+    next=now+pause;setTimeout(idle,pause)
+   }
    function act(){
     if(!cv.isConnected)return;
-    const time=performance.now()-start-delay;
-    if(time<370){setTimeout(act,370-time);return}
-    const n=Math.floor((time-370)*24/1000);
-    if(n<InkStage.span(id,'cheer'))paint(InkStage.clip(id,'cheer',n)[1]);
-    else{
-     const cycle=92+id*9,t=(n+id*13)%cycle;
-     if(t>=8){paint(0);setTimeout(act,(cycle-t)*1000/24);return}
-     paint(InkStage.clip(id,'blink',t)[1])
-    }
+    const time=performance.now()-cheerAt;
+    if(time<0){setTimeout(act,-time);return}
+    const n=Math.floor(time*24/1000);
+    if(n>=cheerFrames){paint(0);idle();return}
+    paint(InkStage.clip(id,'cheer',n)[1]);
     requestAnimationFrame(act)
    }
    act()
@@ -4732,7 +4778,10 @@ const finale=(()=>{
    '</ol></div><canvas class="ribbons" aria-hidden="true"></canvas>'+(exit?'<div class="finalExit">'+exit+'</div>':''));
   window.scrollTo(0,0);
   const scene=root.querySelector('.finalScene');
-  scene.querySelectorAll('.awardCat').forEach((el,i)=>perform(el,delay(ordered[i])));
+  scene.querySelectorAll('.awardCat').forEach((el,i)=>{
+   const p=ordered[i],peer=ordered.slice(0,i).filter(q=>q.rank===p.rank).length;
+   perform(el,delay(p),peer)
+  });
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)confetti(root.querySelector('.ribbons'),moment);
   document.fonts.ready.then(()=>{if(scene.isConnected)fit(scene)})
  }
