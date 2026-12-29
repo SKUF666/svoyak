@@ -1081,7 +1081,8 @@ dialog.ctrl .tools{display:flex}
 #gameSet .inkBoard.illustrated:has(.fragment){width:60%;left:20%;top:8%;height:43%;grid-template-columns:1fr 21cqw}
 #gameSet .inkBoard.illustrated:has(.fragment) .picZoom{width:21cqw}
 #gameSet .inkBoard.illustrated:has(.fragment) :is(.inkResult,.inkCategory){left:30%}
-#gameSet:has(.fragment:not(.unused))>.sharedHint{top:52%}
+#gameSet:has(.fragment)>.sharedHint{top:34%;left:39%;max-width:31cqw;padding:.34em .5em;font-size:1.43cqw}
+#gameSet:has(>.sharedHint) .inkBoard.illustrated:has(.fragment) .inkQuestion{translate:0 -3.2cqw}
 #gameSet .inkBoard.illustrated:has(.fragment) .inkQuestion{font-size:2.22cqw!important}
 #gameSet .inkBoard.illustrated:has(.fragment) .inkResult{max-width:60%}
 .mobile .prompt.illustrated:has(.fragment),.remoteProblem:has(.fragment){grid-template-columns:1fr;gap:9px;text-align:center}
@@ -1099,7 +1100,8 @@ dialog.ctrl .tools{display:flex}
 #root .handset .portable .topicRow strong{font-size:clamp(10px,2.9vw,15px)}
 #root .handset .verdict .reject{padding-inline:6px}
 #root .handset .verdict .reject svg{flex:none}
-@media(min-width:861px){.collection>.cover{background-size:410% auto;aspect-ratio:1;align-self:center;max-height:100%}.collection{background:linear-gradient(90deg,#552331 30%,#fff0ce 30%)}.collection>.cover{background-size:auto 403%;height:100%;aspect-ratio:auto}}
+#root.train .topicRow strong.longName{font-size:1.38cqw;line-height:1.04;padding-inline:.83cqw}
+#root .portable .topicRow strong.longName{line-height:1.1;font-size:clamp(10px,2.7vw,15px)}
 #root .mobile:has(.intro38) .intro38{margin-top:32px}
 
 
@@ -4741,7 +4743,7 @@ function tiles(r,phone=false){
  const title=r.opening?'Открываем вопрос…':canPick?'Выберите вопрос':'Ведущий выбирает вопрос';
  return '<section class="atlas24'+(phone?' portable':'')+'" aria-label="Табло раунда"><header><i>✦</i><b>Раунд '+r.round+'</b><i>✦</i></header><div class="boardGrid">'+topics.map(t=>{
   const keys=pack(t).filter(q=>pool.includes(q));
-  return '<div class="topicRow" data-topic="'+t+'" style="--cells:'+keys.length+'"><strong>'+titleFor(t)+'</strong>'+keys.map(q=>{
+  return '<div class="topicRow" data-topic="'+t+'" style="--cells:'+keys.length+'"><strong class="'+(titleFor(t).length>=17?'longName':'')+'">'+esc(titleFor(t))+'</strong>'+keys.map(q=>{
    const done=r.played.includes(q),pts=pointsFor(q,r.round);
    const cls='price'+(done?' spent':'')+(r.opening?.q===q?' chosen':'');
    const label='aria-label="'+titleFor(t)+', '+pts+(done?', сыграно':'')+'"';
