@@ -1217,7 +1217,7 @@ dialog.ctrl .tools{display:flex}
 @keyframes dropCrown{0%{opacity:0;transform:translateY(-180%) rotate(18deg)}26%{opacity:1}65%{transform:translateY(2%) rotate(-3deg)}82%{transform:translateY(-15%) rotate(4deg)}100%{transform:none;opacity:1}}
 @keyframes polish{0%,30%,100%{opacity:0;transform:rotate(-50deg) scale(0)}12%{opacity:1;transform:rotate(0) scale(1.24)}25%{opacity:1;transform:rotate(36deg) scale(.6)}}
 @media(prefers-reduced-motion:reduce){
- #root.awards:after,#root.awards *{animation:none}
+ #root.awards:after,#root.awards *,#root.awards *:before{animation:none}
  .finalTitle h1,.crownDrop i{display:none}
 }
 
@@ -5156,7 +5156,7 @@ function playInk(i,q,reveal,leader){
  if(!audience()){
  const ctrl=room.introUntil?btn('skipIntro','play','Перейти к табло','btn light'):board?roundControls(room):reveal?btn('next','play',nextTitle(room),'btn light'):(leader?btn('yes','ok','Верно','btn light')+btn('no','close','Мимо −'+cost):btn('reveal','','Ответ для всех','pill wide'))+peekBtn();
  const stylePicker='<select aria-label="Стиль игры" class="stylePicker">'+[12,13,14].map((n,j)=>'<option value="'+n+'" '+(n===inkStyle?'selected':'')+'>'+['Мультфильм','Пиксели','Открытка'][j]+'</option>').join('')+'</select>';
- const results=(board||reveal)&&!room.introUntil&&!room.opening?btn('finish','star','Итоги игры','pill'):'';
+ const results=board&&!room.introUntil&&!room.opening?btn('finish','star','Итоги игры','pill'):'';
  $('.ctrl').innerHTML='<b>Пульт ведущего</b>'+btn('hideCtrl','close','','pill','aria-label="Скрыть пульт"')+btn('quit','back','Закрыть комнату','link')+results+ctrl+privateButton()+(extra?'':stylePicker)+(inkStyle===12?InkStage.picker():'')+toolsBar();
  if(!extra)document.querySelector('.stylePicker:not(.picker)').onchange=e=>{inkStyle=+e.target.value;render()};
  }
