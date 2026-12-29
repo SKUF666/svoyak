@@ -118,8 +118,8 @@ input{display:block;text-align:center;width:100%;max-width:330px;font-size:23px;
 .category{font-weight:900;color:#ffdd85;font-size:21px;display:flex;align-items:center;justify-content:center;gap:.72em}
 .category span{border-radius:999px;background:#ffcc58;color:#132758;line-height:1.5;padding:.08em .7em;font-size:.81em;font-weight:1000}
 .prompt{font-size:clamp(25px,4vh,42px);font-weight:1000;line-height:1.16;text-wrap:balance;letter-spacing:-.02em}
-.answer,.secret{display:grid;gap:8px;width:100%;font-size:26px;line-height:1.2;color:#fff4d9;font-weight:950;border-radius:20px;background:#183c7f;padding:18px}
-.answer small,.secret small{font-size:16px;color:#ffdb78;font-weight:850;display:flex;align-items:center;justify-content:center;gap:6px}
+.answer{display:grid;gap:8px;width:100%;font-size:26px;line-height:1.2;color:#fff4d9;font-weight:950;border-radius:20px;background:#183c7f;padding:18px}
+.answer small{font-size:16px;color:#ffdb78;font-weight:850;display:flex;align-items:center;justify-content:center;gap:6px}
 .waitline,.speak{color:#94ebcb;font-size:20px}
 .first .cat{width:55px}.first b{color:var(--yellow)}
 .host>.players{padding:14px 22px;background:#071e58ed;border:1px solid #91b1df64;border-radius:26px;gap:16px 30px}
@@ -149,7 +149,7 @@ input{display:block;text-align:center;width:100%;max-width:330px;font-size:23px;
 .hints>div{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .hint{background:linear-gradient(#2c5193,#1b3871);border:1px solid #6187c5;border-radius:18px;min-height:80px;color:#fff6e3;flex-direction:column;font-size:14px;gap:3px;letter-spacing:-.03em;font-weight:850}
 .hint b{font-size:26px;color:var(--yellow);font-weight:1000}.hint svg{height:1.1em;width:1.1em}
-.hints small{color:#b2caf6;font-size:14px}.secret{margin-top:16px;font-size:20px}.mobile .link{margin:16px auto 0;font-size:15px;color:#d9e6ff}
+.hints small{color:#b2caf6;font-size:14px}.mobile .link{margin:16px auto 0;font-size:15px;color:#d9e6ff}
 .mobile .sub,.mobile .answer{margin-top:18px}
 @media(min-width:1000px) and (max-height:780px){.lobby .players .cat{width:66px}.group .launch{margin-top:22px}.roomgrid{width:min(80vw,870px)}#root.lobby,#root.host{gap:20px;padding:20px}.lobby .brand,.host .brand{font-size:58px}.board{gap:14px;padding:22px}}
 @media(max-width:900px){.roomgrid{width:94vw}.group .launch{gap:10px}.group .link{font-size:15px}.group .players{gap:11px}.person{font-size:15px}}
@@ -371,7 +371,7 @@ body{background:#1b1729;color:#fff4db}
 .note,.sub,.caption,.group .link,.link,.mobile .link,.hints small,.hints>span{color:#ffebc1}
 .choices .choice,.hint,input,.mobile header span:not(.cat){border:1.5px solid #976359;background:#592733;color:#fff1ce}
 .choice i{border-color:#b08477}
-.choice[aria-pressed=true],.hint:enabled,.hint:enabled:hover,.secret,.answer:not(.inkQuestion){background:#11534e;border-color:#edc482}
+.choice[aria-pressed=true],.hint:enabled,.hint:enabled:hover,.answer:not(.inkQuestion){background:#11534e;border-color:#edc482}
 .choice[aria-pressed=true] i,.instructions b,.category span,.portrait[aria-pressed=true]:after{color:#4d1f24;background:#ffcd75}
 .hints>span:before,.hints>span:after{background:#f6ca7b88}
 input::placeholder{color:#f9bfaa}
@@ -509,10 +509,10 @@ body:not(.capture):has(#studio.art12) header{margin-bottom:11px}
 .mobile .hint.spent{opacity:.5;color:#f1d69b;background:#21172a;box-shadow:inset 0 0 0 1px #845f4c}
 .mobile .hint:disabled:not(.spent){opacity:.82;background:#452635;border-color:#95634e}
 .mobile .hint:enabled{color:#fffde6;border-color:#ffde8e;box-shadow:0 3px 0 #3f1225}
-.mobile .secret{color:#fff7d6;line-height:1.2;font-size:19px;border:1px solid #ffd277;padding:16px;box-shadow:0 4px 0 #311827}
-.mobile .secret.kind3 b{font-size:32px}
-.mobile .secret span{font-size:13px;font-weight:650;color:#f2e7ca}
-.mobile .secret.kind1 b{letter-spacing:.045em}
+.mobile .sharedHint{margin-top:14px}
+.mobile:has(.sharedHint) .rim{width:clamp(125px,18svh,170px);margin:14px auto}
+.mobile:has(.sharedHint) .go .buzzer{font-size:clamp(20px,2.95svh,26px)}
+.mobile .sharedHint.kind3 b{font-size:1.45em}
 .mobile .rim{width:clamp(148px,min(53vw,24svh),211px);margin:clamp(18px,3svh,29px) auto}
 .mobile header{margin-bottom:18px}
 .mobile .speak{color:#fcf2ce}
@@ -526,7 +526,7 @@ body:not(.capture):has(#studio.art12) header{margin-bottom:11px}
  .mobile .prompt.illustrated{margin:10px 0 4px}
  .mobile .hints{gap:7px;margin-top:8px}
  .mobile .hints small{font-size:12px}
- .mobile .secret{gap:6px;padding:12px;margin:9px auto 0}
+ .mobile .sharedHint{margin-top:9px}
  .mobile .hint{min-height:58px}
  .mobile .link{margin:8px auto 0}
 }
@@ -791,11 +791,17 @@ body:not(.capture):has(#studio.art12) header{margin-bottom:11px}
 .deskStatus{font-size:17px;font-weight:700;overflow-wrap:anywhere}
 .deskTime{font-size:25px;color:#ffcd75;font-variant-numeric:tabular-nums}
 .pairPin{letter-spacing:.1em;color:#ffcd75;font-size:54px}
+.sharedHint{display:grid;justify-items:center;gap:.24em;width:100%;min-width:0;padding:.6em .7em;border:1.5px solid #ffd181;border-radius:.83em;background:linear-gradient(150deg,#155d57,#063c3d);box-shadow:0 .17em 0 #431b28;color:#fff8df;text-align:center;font-size:clamp(16px,4.6vw,20px);line-height:1.18;overflow-wrap:anywhere;text-wrap:balance}
+.sharedHint small{font-size:.8em;font-weight:850;color:#ffda8b}
+.sharedHint svg{display:inline-block;width:1.14em;height:1.14em;vertical-align:-.18em;margin-right:.35em}
+.sharedHint b{font-weight:950}
+.sharedHint.kind1 b{letter-spacing:.045em}
 
 </style><style>/* A paired computer projects the stage without a control strip. */
 #root.host.train.audience .inkBox{width:min(100vw,177.7777778svh)}
 #root.audience{user-select:none;-webkit-touch-callout:none}
-.audience .picZoom,.audience .price{cursor:default}
+.audience .picZoom,.price[aria-disabled=true],.price:disabled{cursor:default}
+.price:enabled{cursor:pointer;touch-action:manipulation}
 .audience .remoteArt{position:absolute;inset:0;z-index:10;background:#180e1cce;display:grid;place-items:center}
 .audience .remoteArt .picZoom{width:50cqw;border:.3cqw solid #ffdc9b;box-shadow:0 .4cqw 0 #572735;border-radius:1.55cqw}
 .audience .price.chosen,.handset .price.chosen{color:#53211e;background:#ffcd69}
@@ -955,6 +961,12 @@ body:not(.capture):has(#studio.art12) header{margin-bottom:11px}
 @media(max-aspect-ratio:1/1){.rebusView .memeQuestion{font-size:max(19px,4vw);padding-top:8vh}}
 .audience .rebusView{cursor:none}
 .rebusView[role=button]{cursor:pointer}
+#gameSet:has(>.sharedHint) .inkResult.first{display:none}
+#gameSet>.sharedHint,.rebusView>.sharedHint{position:absolute;z-index:7;left:50%;transform:translateX(-50%);width:max-content;padding:.36em 1.2em;gap:.13em;border-width:.09em;border-radius:.72em;pointer-events:none}
+#gameSet>.sharedHint{top:39.6%;max-width:76cqw;font-size:1.67cqw;line-height:1.1}
+.rebusView>.sharedHint{top:max(3vh,env(safe-area-inset-top));max-width:92vw;font-size:max(16px,min(2vw,3.55vh))}
+@media(prefers-reduced-motion:no-preference){.sharedHint{animation:showHint .2s ease-out}}
+@keyframes showHint{from{opacity:0;translate:0 -.35em}}
 .artModal:has(.wideArt){width:min(97vw,158svh,1650px);aspect-ratio:16/9;max-width:97vw}
 .picZoom:has(.wideArt){aspect-ratio:16/9;align-self:center}
 .picZoom:has(.wideArt) svg{width:12%;height:21%;padding:1.6%}
@@ -3393,7 +3405,7 @@ function move(r,user,a,turn){
   }else if(/^tile\d+$/.test(a)){
    const q=Number(a.slice(4));
    must(phase==='board'&&r.rounds[r.round-1].includes(q)&&!r.played.includes(q),'Этот вопрос недоступен');
-   if(user==='presenter')r.opening={q,until:Date.now()+9500};
+   if(user==='presenter'||r.paired)r.opening={q,until:Date.now()+9500};
    else openQuestion(r,q)
   }else if(/^round[123]$/.test(a)){
    const n=Number(a.at(-1));must(phase==='board'&&n!==r.round);
@@ -3432,7 +3444,10 @@ function view(r,role){
  const privateView=role==='host'&&!r.paired||role==='presenter';
  const current=r.current===null?null:deck[r.current];
  const last=privateView&&r.phase==='board'?deck[r.played.at(-1)]:null;
+ const speaker=r.phase==='ask'&&r.players.find(p=>p.cat===r.first);
+ const sharedHint=speaker?.hint?{name:speaker.name,kind:speaker.used.at(-1),text:speaker.hint}:null;
  return {...r,now:Date.now(),hostAnswer:privateView&&r.phase==='ask'?current[2]:null,
+  sharedHint,
   hostNote:privateView&&current?current[6]:null,
   lastNote:last?{answer:last[2],note:last[6]}:null,
   answer:r.phase==='reveal'?current[2]:null,
@@ -3537,17 +3552,19 @@ function showTroupe(start=0){
 function describeCat(){
  const line=$('.catLine');if(line)line.textContent=(bios[picked]?.[1]||'')+' · '+['Приносит своё кресло','Ловит снежинки','Точит когти о кнопку','Умывается перед ответом','Играет с клубком','Прячется в коробке'][picked]
 }
+const hintTitles=['50/50','Первые буквы','Кошачий намёк','Одно слово'];
+function hintNotice(r){
+ const hint=r.sharedHint;
+ if(!hint)return '';
+ return '<aside class="sharedHint kind'+hint.kind+'" role="status" aria-atomic="true"><small>'+ic('bulb')+'<bdi>'+esc(hint.name)+'</bdi> берёт подсказку «'+hintTitles[hint.kind]+'»</small><b>'+esc(hint.text)+'</b></aside>'
+}
 function hintsFor(me,mine){
- const names=['50/50','Буквы','Намёк','Слово'],title=['Два варианта','Первые буквы','Кошачий намёк','Одно слово'],icons=['½','А…',ic('bulb'),'✦'];
- if(me.hint&&mine){
-  const n=me.used.at(-1);
-  return '<div class="secret kind'+n+'" role="status"><small>'+ic('bulb')+title[n]+'</small><b>'+esc(me.hint)+'</b><span>Видно только вам</span></div>'
- }
+ const names=['50/50','Буквы','Намёк','Слово'],icons=['½','А…',ic('bulb'),'✦'];
  const remaining=4-me.used.length;
  return '<div class="hints"><span>Подсказки · '+remaining+' из 4</span><div>'+names.map((n,i)=>{
   const spent=me.used.includes(i);
-  return btn('hint'+i,'','<b>'+(spent?ic('ok'):icons[i])+'</b>'+n,'hint'+(spent?' spent':''),'aria-label="'+title[i]+(spent?' · использовано':'')+'" '+(!mine||spent?'disabled':''))
- }).join('')+'</div><small>'+(remaining===0?'Все подсказки использованы':mine?'Одна на вопрос, каждая один раз за игру':'Откроются, когда вы отвечаете')+'</small></div>'
+  return btn('hint'+i,'','<b>'+(spent?ic('ok'):icons[i])+'</b>'+n,'hint'+(spent?' spent':''),'aria-label="'+hintTitles[i]+(spent?' · использовано':'')+'" '+(!mine||spent?'disabled':''))
+ }).join('')+'</div><small>'+(remaining===0?'Все подсказки использованы':mine?'Можно взять одну подсказку. Её увидят все.':'Откроются, когда вы отвечаете')+'</small></div>'
 }
 
 function menu(){
@@ -4137,7 +4154,7 @@ function remoteScores(r,end=false){
 }
 function remoteRound(r){
  const locked=r.opening?'disabled':'';
- return tiles(r,true,true)+'<div class="remoteFoot">'+roundControls(r)+btn('finish','star','Итоги игры','link finishEarly',locked)+'</div>'+remoteScores(r)+lastExplanation(r)
+ return tiles(r,true)+'<div class="remoteFoot">'+roundControls(r)+btn('finish','star','Итоги игры','link finishEarly',locked)+'</div>'+remoteScores(r)+lastExplanation(r)
 }
 function remoteQuestion(r){
  const q=r.current,[title,prompt]=deck[q],cost=pointsFor(q,r.round);
@@ -4157,7 +4174,7 @@ function remoteQuestion(r){
  const zoom=showArt(r)&&!shown&&!who&&!visualOnly(q)?btn(r.enlarged?'zoomOut':'zoomIn','full',r.enlarged?'Уменьшить на экране':'Увеличить на экране','link remoteZoom'):'';
  return '<article class="controlCard"><div class="remoteTopic">'+esc(title)+'<b>'+cost+'</b></div><div class="remoteProblem'+(showArt(r)?'':' textOnly')+'"><p>'+esc(prompt)+'</p>'+(showArt(r)?pictureOf(q,shown):'')+'</div>'+zoom+
  '<div class="key25"><small>Правильный ответ</small><strong>'+esc(r.hostAnswer||r.answer||'')+'</strong></div>'+
- '<div class="live26" aria-live="polite"><span>'+status+'</span>'+timeTag()+'</div>'+actions+briefNote(r)+'</article>'+remoteScores(r)
+ '<div class="live26" aria-live="polite"><span>'+status+'</span>'+timeTag()+'</div>'+actions+hintNotice(r)+briefNote(r)+'</article>'+remoteScores(r)
 }
 function remoteScreen(r){
  const n=r.players.length;
@@ -4189,7 +4206,7 @@ function remoteSettings(){
  const stop=d.querySelector('.stopRoom');if(stop)stop.onclick=()=>{d.close();action('closeRoom').catch(e=>notify(e.message))};
  d.showModal()
 }
-async function remoteAction(a){
+async function pairedAction(a){
  if(a==='remoteSettings')return remoteSettings();
  const snapshot=room,session=token;
  if(a==='finish'&&!confirm('Завершить игру и показать итоговый счёт? Оставшиеся вопросы будут пропущены.'))return;
@@ -4252,7 +4269,7 @@ function deskMarkup(r){
  const status={lobby:'Ждём начала игры',board:'Выберите вопрос на общем экране',end:'Игра завершена',reveal:'Ответ открыт для всех'}[r.phase]||(who?'Отвечает '+esc(who.name):'Ждём нажатия кнопки');
  return '<section class="desk25"><div class="deskTop">✦ &nbsp; Свояк &nbsp; ✦</div><div class="privateTag">Экран ведущего · '+r.code+'</div>'+
  (has?'<div class="privateTopic">'+esc(deck[r.current][0])+' &nbsp;·&nbsp; '+pointsFor(r.current,r.round)+'</div><p>'+esc(deck[r.current][1])+'</p><div class="key25"><small>Правильный ответ</small><strong>'+esc(r.hostAnswer||r.answer||'')+'</strong></div>':r.phase==='board'?'<h2>Раунд '+r.round+'</h2><p>Осталось вопросов — '+r.rounds[r.round-1].filter(id=>!r.played.includes(id)).length+'</p>':'')+
- briefNote(r)+lastExplanation(r)+'<div class="deskStatus">'+status+'</div>'+(r.phase==='ask'&&r.until?'<b class="deskTime"></b>':'')+'</section>'
+ hintNotice(r)+briefNote(r)+lastExplanation(r)+'<div class="deskStatus">'+status+'</div>'+(r.phase==='ask'&&r.until?'<b class="deskTime"></b>':'')+'</section>'
 }
 function tickDesk(){
  if(!room?.until)return;
@@ -4296,7 +4313,7 @@ function privatePanel(){
  let content='<button type="button" class="dismiss25" aria-label="Закрыть">×</button><h2>Ведущему</h2>';
  if(!offline){
   content+=room.paired?'<p class="pairOk">Телефон ведущего подключён</p><button class="link unpair25">Отключить телефон</button>':
-   '<div class="phonePair">'+qr('presenter')+'<form><b>Пульт на телефоне</b><p>Отсканируйте QR-код и введите здесь четыре цифры с телефона. Кнопки управления перейдут на телефон.</p><div class="confirm25"><input aria-label="Код с телефона" id="pin25" placeholder="0000" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><button class="btn light" type="submit">Подключить</button></div></form></div><p class="recoverNote">Чтобы вернуть управление, нажмите H на клавиатуре или удерживайте общий экран две секунды.</p>'
+   '<div class="phonePair">'+qr('presenter')+'<form><b>Пульт на телефоне</b><p>Отсканируйте QR-код и введите здесь четыре цифры с телефона. Выбирать вопросы можно и с телефона, и с общего экрана.</p><div class="confirm25"><input aria-label="Код с телефона" id="pin25" placeholder="0000" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required><button class="btn light" type="submit">Подключить</button></div></form></div><p class="recoverNote">Чтобы вернуть управление, нажмите H на клавиатуре или удерживайте общий экран две секунды.</p>'
  }else content+='<p>Откройте пульт ведущего на телефоне.</p>';
  if(!room.paired)content+='<div class="desktop25"><p>Для второго монитора</p><button type="button" class="pill deskOpen">Открыть окно с ответами</button></div>';
  if(!room.paired&&room.phase==='ask')content+='<div class="hold25"><p>Ответ увидят все, кто смотрит на этот экран.</p><button type="button" class="btn peek25">Удерживайте, чтобы увидеть ответ</button></div>';
@@ -4389,17 +4406,18 @@ function lastExplanation(r){
  return r.lastNote?'<details class="lastBrief"><summary>Прошлый ответ · '+esc(r.lastNote.answer)+'</summary><p>'+esc(r.lastNote.note)+'</p></details>':''
 }
 
-function tiles(r,phone=false,remote=false){
- const topics=roundTopics(r),pool=r.rounds[r.round-1],remaining=questionsLeft(r),tv=audience();
- const title=r.opening?(remote?'Открываем вопрос…':'Выбран вопрос'):(tv||phone&&!remote?'Ведущий выбирает вопрос':'Выберите вопрос');
+function tiles(r,phone=false){
+ const topics=roundTopics(r),pool=r.rounds[r.round-1],remaining=questionsLeft(r);
+ const canPick=role==='host'||role==='presenter';
+ const title=r.opening?'Открываем вопрос…':canPick?'Выберите вопрос':'Ведущий выбирает вопрос';
  return '<section class="atlas24'+(phone?' portable':'')+'" aria-label="Табло раунда"><header><i>✦</i><b>Раунд '+r.round+'</b><i>✦</i></header><div class="boardGrid">'+topics.map(t=>{
   const keys=pack(t).filter(q=>pool.includes(q));
   return '<div class="topicRow" data-topic="'+t+'" style="--cells:'+keys.length+'"><strong>'+titleFor(t)+'</strong>'+keys.map(q=>{
    const done=r.played.includes(q),pts=pointsFor(q,r.round);
    const cls='price'+(done?' spent':'')+(r.opening?.q===q?' chosen':'');
    const label='aria-label="'+titleFor(t)+', '+pts+(done?', сыграно':'')+'"';
-   if(tv)return '<span class="'+cls+'" data-cell="'+q+'" '+label+'>'+(done?ic('ok'):pts)+'</span>';
-   return btn('tile'+q,done?'ok':'',done?'':pts,cls,label+' '+(phone&&!remote||done||r.opening?'disabled':''))
+   if(!canPick)return '<span class="'+cls+'" role="button" aria-disabled="true" '+label+'>'+(done?ic('ok'):pts)+'</span>';
+   return btn('tile'+q,done?'ok':'',done?'':pts,cls,label+' data-cell="'+q+'" '+(done||r.opening?'disabled':''))
   }).join('')+'</div>'
  }).join('')+'</div><footer><span>'+title+'</span><span>Осталось '+remaining+' из '+pool.length+'</span></footer></section>'
 }
@@ -4413,6 +4431,21 @@ const fullScreenArt=r=>r.phase==='ask'?visualOnly(r.current):r.phase==='reveal'&
 const pictureTurn=()=>room.turn+'/'+room.phase;
 const pictureClass=id=>'illustration ill'+id+(widePictures[id]?' wideArt':'');
 function updateRebusView(){
+ syncPictureFrame();
+ const surface=root.querySelector('.rebusView')||activeStage.el;
+ const notice=root.querySelector('.sharedHint');
+ const key=[room.turn,room.first,room.sharedHint?.kind].join('/');
+ if(notice?.dataset.key===key){
+  if(notice.parentNode!==surface)surface.append(notice);
+  return
+ }
+ notice?.remove();
+ if(room.sharedHint){
+  surface.insertAdjacentHTML('beforeend',hintNotice(room));
+  surface.lastElementChild.dataset.key=key
+ }
+}
+function syncPictureFrame(){
  const active=role==='host'&&fullScreenArt(room);
  let frame=root.querySelector('.rebusView');
  if(!active||!audience()&&activeStage.showControls===pictureTurn()){
@@ -4452,7 +4485,7 @@ document.addEventListener('keydown',e=>{
 });
 
 
-function durationKey(){return [room.code,room.round,room.turn,room.phase,room.first,room.miss.length,room.illustrated,room.timedOut].join('/')}
+function durationKey(){return [room.code,room.round,room.turn,room.phase,room.first,room.miss.length,room.illustrated,room.timedOut,room.opening?.q,room.sharedHint?.kind].join('/')}
 function playInk(i,q,reveal,leader){
  const board=room.phase==='board',who=room.first;
  const partyList=room.players.slice().sort((a,b)=>a.cat-b.cat);
@@ -4549,7 +4582,7 @@ const smallLogo=()=>'<div class="brand">'+ic('spark')+'Свояк'+ic('spark')+'
 function display(cl,markup){closeArt();root.className=cl;root.innerHTML=markup}
 const panel=(title,body,back='home',caption='В меню')=>display('interior',nav(back,caption)+'<section class="pane">'+smallLogo()+'<h2>'+title+'</h2>'+body+'</section>');
 function instructions(){
- panel('Как играть','<div class="instructions"><p><b>1</b>В раунде 5 тем по 5 вопросов. Ведущий создаёт комнату и нажимает «Ведущему». Для управления с телефона нужно отсканировать отдельный QR-код и ввести код с телефона на компьютере.</p><p><b>2</b>Игроки сканируют QR-код телефоном, вводят имя и выбирают котика.</p><p><b>3</b>Кто первым нажмёт «Я знаю!», отвечает вслух. Можно выбрать два варианта ответа, первые буквы, намёк или одно слово. Одна подсказка на вопрос, каждая один раз за игру.</p><p><b>4</b>На пульте ведущий выбирает цену, оценивает ответы и переключает раунды. На вопрос у всех вместе 30 секунд. Картинка появится за 15 секунд до конца. В «Мемах» и «Шлакоблокуне» сразу появится картинка на весь экран. В «Мемах» вопрос появится внизу картинки и на телефоне. Если вопроса нет, назовите мем или фразу. В «Шлакоблокуне» соедините два слова в одно. Если играете без пульта, нажмите на картинку, чтобы вернуть управление. Если никто не нажал кнопку, ответ откроется на 8 секунд. Затем игра вернётся к табло.</p></div>'+(offline?'':'')+btn('home','ok','Понятно','btn light'));
+ panel('Как играть','<div class="instructions"><p><b>1</b>В раунде 5 тем по 5 вопросов. Ведущий создаёт комнату и нажимает «Ведущему». Для управления с телефона нужно отсканировать отдельный QR-код и ввести код с телефона на компьютере.</p><p><b>2</b>Игроки сканируют QR-код телефоном, вводят имя и выбирают котика.</p><p><b>3</b>Кто первым нажмёт «Я знаю!», отвечает вслух. Можно выбрать два варианта ответа, первые буквы, намёк или одно слово. Каждая подсказка доступна один раз за игру. За вопрос можно взять одну. Её увидят все.</p><p><b>4</b>Ведущий выбирает вопрос на телефоне или на общем экране. Игроки только видят табло. Оценивать ответы и переключать раунды можно с пульта. На вопрос у всех вместе 30 секунд. Картинка появится за 15 секунд до конца. В «Мемах» и «Шлакоблокуне» сразу появится картинка на весь экран. В «Мемах» вопрос появится внизу картинки и на телефоне. Если вопроса нет, назовите мем или фразу. В «Шлакоблокуне» соедините два слова в одно. Если играете без пульта, нажмите на картинку, чтобы вернуть управление. Если никто не нажал кнопку, ответ откроется на 8 секунд. Затем игра вернётся к табло.</p></div>'+(offline?'':'')+btn('home','ok','Понятно','btn light'));
 }
 let savedOrder25=defaultTopics.slice(),order25,roundCount,chosen25;
 const modes=['oneRound','twoRounds','threeRounds'];
@@ -4644,7 +4677,7 @@ if(role==='presenter'){
  const answer='<div class="answer"><small>Правильный ответ</small>'+esc(room.answer||'')+'</div>';
  const mine=role===room.first,missed=room.miss.includes(role);
  const state=mine?'Ваш ход!':leader?'Отвечает '+esc(leader.name):missed?(room.timedOut&&room.miss.at(-1)===role?'Время вышло':'Ход других игроков'):'Я знаю!';
- const accessories=room.timedOut?'':hintsFor(me,mine);
+ const accessories=room.sharedHint?hintNotice(room):room.timedOut?'':hintsFor(me,mine);
  const live=timeTag()+'<div class="rim '+(mine?'go':leader||missed?'wait':'')+'">'+btn('buzz',mine?'ok':leader||missed?'':'bolt',state,'buzzer',mine||leader||missed?'disabled':'')+'</div>'+(mine?'<div class="speak">'+(room.timedOut?'Время вышло. Ждём решения ведущего.':'Ответьте вслух')+'</div>':'')+accessories;
  display('phone', '<section class="mobile"><header>'+cat(me.cat)+'<b>'+esc(me.name)+'</b><span>'+ic('star')+me.score+'</span></header>'+info+problem+(reveal?answer+timeTag()+'<p class="sub">Дождитесь следующего вопроса</p>':live)+(offline?btn('hostView','back','К ведущему','link'):'')+'</section>')
 }
@@ -4797,7 +4830,7 @@ function sample(name,id){closeDesk();clockDelta=0;hallTurn='';activeStage=null;
 function refreshSample(){room=view(localGame,role);render()}
 async function action(a,b){
  if(busy)return;
- if(role==='presenter')return remoteAction(a);
+ if(role==='presenter'||audience()&&/^tile\d+$/.test(a))return pairedAction(a);
  if(a==='private')return privatePanel();
  if(a==='home')return logout();
  if(a==='troupe')return showTroupe();if(a==='rules')return instructions();
