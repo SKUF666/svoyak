@@ -992,6 +992,118 @@ body:not(.capture):has(#studio.art12) header{margin-bottom:11px}
 .remoteScores .scoreRow .testIcon svg{width:17px;height:18px}
 .remoteScores .scoreRow .testIcon+span{flex:1;text-align:left}
 .scoreRow .testMark{font-size:12px;color:#ffda87;font-weight:700}
+/* LIBRARY CSS */
+#root.train .inkBox{width:min(100vw,177.7777778svh)}
+#root.train dialog.ctrl:not([open]){display:none}
+#root.train dialog.ctrl[open]{background:#431f2c;color:#fff4d2;width:min(590px,93vw);padding:26px 18px;gap:15px;border:2px solid #ffca76;border-radius:22px;visibility:visible}
+dialog.ctrl::backdrop,.bookPreview::backdrop{background:#170d1cc4;backdrop-filter:blur(5px)}
+dialog.ctrl>b{width:80%;text-align:left;font-size:23px}
+dialog.ctrl .tools{display:flex}
+.panelHelp{font-size:14px;color:#ffdfaa;text-align:center;margin:15px 0 0}
+#ownerPin{letter-spacing:.32em;padding-left:.8em;font-size:32px}
+#root.books{align-content:start;padding:max(94px,12vh) 18px 36px}
+#root.books:after{background:#190f1e88;backdrop-filter:blur(5px)}
+.book{width:min(1100px,96vw);padding:clamp(14px,2.1vw,30px);box-sizing:border-box;background:linear-gradient(155deg,#572537fa,#301926fc 65%);border:2px solid #ffd08b;border-radius:26px;box-shadow:0 0 0 4px #491621,0 6px 0 4px #491621,0 12px 30px #17091477}
+.bookHeader,.bookHeader>div,.cardBtns,.topicName,.bookTabs,.editTools,.counts,.packFooter,.searchLine,.catalogItem,.topicSlot,.bookPreview header,.pickNote{display:flex;align-items:center}
+.bookHeader,.editTools,.bookPreview header{justify-content:space-between}
+.bookHeader>div{gap:25px}
+.bookHeader h2{font-size:clamp(24px,3vw,34px)}
+.bookHeader .brand{font-size:32px;color:#ffda8d}
+.signout{color:#ffdc9c;font-size:15px;min-height:36px}
+.bookTabs{gap:18px;border-bottom:1px solid #b7775e;margin:12px 0 18px;text-align:left}
+.bookTab{font-size:17px;font-weight:850;padding:10px 6px 14px;position:relative;color:#e5b6a4}
+.bookTab[aria-pressed=true]{color:#ffe0a2}
+.bookTab[aria-pressed=true]:after{content:'';position:absolute;inset:auto 0 -2px;height:4px;background:#ffcd72;border-radius:4px}
+.collections{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.collection{display:grid;grid-template-columns:32% minmax(0,1fr);background:#fff0ce;color:#502233;text-align:left;overflow:hidden;border:2px solid #edba79;box-shadow:0 5px #27101a;border-radius:18px}
+.cover{background-image:url("drawings/shelf38.webp");background-position:var(--xx) var(--yy);background-size:400% 400%;flex:none;display:block;aspect-ratio:1}
+.collection>.cover{height:100%;width:100%;aspect-ratio:auto;background-size:auto 403%}
+.cardText{padding:16px 13px 15px;display:flex;flex-direction:column;align-items:start;gap:7px;min-width:0}
+.cardText h3{line-height:1.04;font-size:clamp(21px,1.9vw,28px);font-weight:1000;overflow-wrap:anywhere;max-width:100%}
+.cardText p,.subline,.cardMeta{font-size:14px;line-height:1.3}
+.cardText p{font-weight:740;color:#764539;margin:0 0 6px}
+.cardMeta{color:#12665e;font-weight:1000}
+.cardBtns,.counts,.packFooter,.searchLine,.pickNote{gap:8px;flex-wrap:wrap}
+.cardBtns{margin-top:auto}
+.mini,.book select{border-radius:11px;color:#ffefcc;background:#70293a;border:1px solid #e7b577;min-height:40px;padding:8px 13px;font:850 16px/1.1 N,sans-serif}
+.mini.primary,.mini[aria-pressed=true]{background:#10605a;color:#fff8df;border-color:#ffc575}
+.cardBtns .mini{font-size:14px;min-height:36px;padding:7px 10px;border:none}
+.cardBtns .trash{padding:7px;color:#8e2c32;background:transparent}
+.subline{color:#ffd7a3;margin:10px 0}
+.packColumns{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:13px;margin:12px auto 16px;justify-content:center;max-width:calc(var(--n)*480px)}
+.packColumns section{display:grid;gap:6px}
+.packColumns h3{font-size:19px;color:#ffdc91}
+.catalogItem,.topicSlot{border:1px solid #ae6553;min-width:0;border-radius:13px;overflow:hidden;color:#552330;background:#fff0ce}
+.topicName{flex:1;min-width:0;padding:5px;gap:9px;font-size:16px;text-align:left;justify-content:flex-start;line-height:1.16;font-weight:950}
+.topicName>span:last-child{overflow-wrap:anywhere}
+.topicName .cover{height:37px;width:37px;border-radius:9px}
+.topicName small{color:#10605a;display:block;font-size:13px;margin-bottom:3px}
+.see,.swap{min-width:33px;align-self:stretch;color:#155453;font-weight:1000;font-size:20px}
+.see svg{width:18px}
+.swap[aria-pressed=true]{background:#0b5b54;color:#fff3dc}
+.packFooter input,.searchLine input{text-align:left;max-width:none;flex:1;min-width:165px;font-size:16px;letter-spacing:0;border-radius:13px;padding:10px 13px}
+.book input::placeholder{color:#eac1a3}
+.catalogList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:53svh;overflow:auto;scrollbar-color:#d89d63 #381d29;scrollbar-width:thin;padding:4px 8px 8px 0;overscroll-behavior:contain}
+.catalogItem .cover{height:49px;width:49px}
+.catalogItem .see{font-size:23px;width:44px}
+.searchLine{margin:12px 0}
+.searchLine b,.pickNote{font-size:15px;color:#ffdc9a}
+.pickNote{justify-content:center}
+.bookPreview{background:#fff1cf;border:2px solid #ffc064;border-radius:23px;padding:0;width:min(800px,95vw);max-height:90svh;color:#532333}
+.bookPreview header{position:sticky;top:0;background:#732638;color:#fff0ca;z-index:2;padding:14px 18px}
+.bookPreview header h2{font-size:25px}
+.bookPreview article{display:grid;grid-template-columns:auto 1fr 100px;gap:15px;padding:16px 18px;align-items:center;text-align:left;font-size:17px}
+.bookPreview article+article{border-top:1px solid #dda976}
+.bookPreview small{padding:8px 10px;background:#0e544f;color:#ffefc0;border-radius:11px}
+.bookPreview strong{display:block;color:#0c635a;margin:5px 0;font-weight:1000}
+.bookPreview p{font-size:14px;color:#79503d;font-weight:710}
+.bookPreview .picZoom{width:100%}
+@media(min-width:861px) and (max-width:1070px){.collections{grid-template-columns:1fr}.collection{grid-template-columns:148px 1fr}.topicName{font-size:14px}.topicSlot .cover{display:none}}
+@media(max-width:860px){.collections,.packColumns{grid-template-columns:1fr}.collection{grid-template-columns:min(26%,146px) 1fr}.catalogList{grid-template-columns:repeat(2,minmax(0,1fr))}.bookHeader .brand{display:none}.packColumns{gap:18px}.packFooter{position:sticky;bottom:0;background:#361c29;padding:10px 0;z-index:3}.packColumns section{gap:4px}.editTools{flex-wrap:wrap;gap:10px}.cover{align-self:center}.collection>.cover{background-size:403% 403%;height:auto;aspect-ratio:1;border-radius:10px;margin-left:7px;width:calc(100% - 7px)}}
+@media(max-width:620px){#root.books{padding:80px 0 18px}.book{width:94vw;padding:15px 10px;border-radius:18px}.bookTabs{gap:0;justify-content:space-between}.bookTab{font-size:clamp(12px,3.54vw,16px);padding:9px 3px 12px}.mini,.book select{font-size:14px;padding:7px 10px}.cardText{padding:12px 8px;gap:5px}.cardText p,.cardMeta{font-size:13px}.cardBtns{gap:5px}.cardBtns .mini{padding:7px;font-size:13px}.collections{gap:13px}.catalogList{grid-template-columns:1fr;max-height:51svh}.collection{grid-template-columns:24% 1fr}.editTools,.counts,.packFooter{justify-content:center}.packFooter input{flex-basis:100%}.bookPreview article{grid-template-columns:1fr 76px;gap:8px;padding:12px;font-size:16px}.bookPreview small{display:none}.searchLine input{min-width:100%}.searchLine b{font-size:12px}.topicName{font-size:15px}.signout{font-size:13px}.bookHeader h2{font-size:23px}.topicSlot .see,.topicSlot .swap{width:42px}.counts{gap:7px}}
+
+.intro38 ol{list-style:none;padding:0;margin:0;display:grid;gap:.45cqw;color:#58263a;text-align:left}
+.intro38 li{display:flex;align-items:center;font-size:2cqw;line-height:1.04;font-weight:1000;gap:1.15cqw;padding:.3cqw 1cqw;border-bottom:1px solid #d5ab73}
+.intro38 em{font-style:normal;background:#0d5752;color:#fff4d1;display:grid;place-items:center;width:2.9cqw;height:2.9cqw;border-radius:50%;font-size:1.66cqw;flex:none}
+.intro38 .introFoot{font-size:1.3cqw;margin-top:.7cqw;font-variant-numeric:tabular-nums}
+#gameSet .intro38{width:50%;left:25%}
+.portable.intro38 ol{gap:4px}
+.portable.intro38 li{font-size:clamp(16px,4vw,20px);padding:9px 5px;gap:10px}
+.portable.intro38 em{width:29px;height:29px;font-size:16px}
+.portable.intro38 .introFoot{font-size:15px;margin-top:12px}
+@media(prefers-reduced-motion:no-preference){.intro38 li{animation:rollin .45s calc(.32s * var(--i)) ease-out both}}
+@keyframes rollin{from{opacity:0;transform:translateX(-1em)}}
+:root[data-fragment=small]{--aperture:19%}
+:root[data-fragment=mid]{--aperture:46%}
+:root[data-fragment=large]{--aperture:84%}
+.fragment{position:relative;isolation:isolate}
+:root:not([data-fragment=full]) .fragment:after{content:'';position:absolute;left:50%;top:50%;width:var(--aperture,150%);aspect-ratio:1;border:2px solid #ffdc8e;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 130vmax #251934,inset 0 0 8px #2c15288a;transition:width .6s ease-in-out}
+#gameSet .inkBoard.illustrated:has(.fragment){width:60%;left:20%;top:8%;height:43%;grid-template-columns:1fr 21cqw}
+#gameSet .inkBoard.illustrated:has(.fragment) .picZoom{width:21cqw}
+#gameSet .inkBoard.illustrated:has(.fragment) :is(.inkResult,.inkCategory){left:30%}
+#gameSet:has(.fragment:not(.unused))>.sharedHint{top:52%}
+#gameSet .inkBoard.illustrated:has(.fragment) .inkQuestion{font-size:2.22cqw!important}
+#gameSet .inkBoard.illustrated:has(.fragment) .inkResult{max-width:60%}
+.mobile .prompt.illustrated:has(.fragment),.remoteProblem:has(.fragment){grid-template-columns:1fr;gap:9px;text-align:center}
+.mobile .prompt.illustrated:has(.fragment) .picZoom,.remoteProblem:has(.fragment) .picZoom{width:min(50vw,23svh);justify-self:center}
+@media(prefers-reduced-motion:reduce){.fragment:after{transition:none!important}}
+.remotePrefs{display:grid;gap:8px;margin:12px auto;width:min(100%,315px)}
+.remotePrefs .stylePicker{max-width:none;width:100%;padding:10px 12px}
+#root.train .intro38 li{line-height:1.04}
+#gameSet .fragment:after{background:transparent}
+#gameSet .inkBoard.illustrated .inkCategory{max-width:90%;font-size:min(1.75cqw,1.9em)}
+#gameSet .inkBoard:has(.fragment) .inkCategory{max-width:66%;font-size:1.65cqw}
+#root.train dialog.ctrl[open] .pill{visibility:visible}
+#root.train .topicRow strong{font-size:1.58cqw;line-height:1.02;overflow-wrap:anywhere}
+.portable .topicRow strong{overflow-wrap:anywhere}
+#root .handset .portable .topicRow strong{font-size:clamp(10px,2.9vw,15px)}
+#root .handset .verdict .reject{padding-inline:6px}
+#root .handset .verdict .reject svg{flex:none}
+@media(min-width:861px){.collection>.cover{background-size:410% auto;aspect-ratio:1;align-self:center;max-height:100%}.collection{background:linear-gradient(90deg,#552331 30%,#fff0ce 30%)}.collection>.cover{background-size:auto 403%;height:100%;aspect-ratio:auto}}
+#root .mobile:has(.intro38) .intro38{margin-top:32px}
+
+
+/* END LIBRARY CSS */
 .qrpart .code{font-size:clamp(28px,min(3.35vw,5.9vh),50px);letter-spacing:.085em;margin-right:-.085em;font-variant-numeric:tabular-nums}
 @media(max-width:720px){.qrpart .code{font-size:28px}}
 </style><body><main id="root"></main><div role="status" id="toast"></div><script>//---------------------------------------------------------------------
@@ -3293,7 +3405,7 @@ var qrcode = function() {
 }));
 
 const web={"api":"https://dkagnjzekquphbmuptgz.supabase.co","key":"sb_publishable_gO00cOq_Ko_smhthQPG7pQ_7V8DcqsG","site":"https://skuf666.github.io/svoyak/"};
-const deck=[["А помните?","Что нельзя продавать?"],["Салаты","Какой слоёный салат назвали в честь жёлтого весеннего цветка?"],["Беларусь","Этого желают на Новый год. А в Беларуси туда едут, чтобы увидеть замок. Что за посёлок?"],["Архитектура","Как называется круглое окно с каменным узором, похожим на лепестки, на фасаде готического собора?"],["Ялы и верфи","Вы сидите в яле лицом к корме. Какой борт у вас по правую руку?"],["Мемы","Чего не хватает на фото?"],["Шлакоблокунь",""],["А помните?","Что на старом телефоне поворачивали пальцем, когда набирали номер?"],["А помните?","Какой канцелярской принадлежностью перематывали кассету, чтобы поберечь батарейки?"],["Салаты","Какой новогодний салат назвали по фамилии повара Люсьена?"],["Салаты","Какой овощ окрашивает верхний слой «шубы» в малиновый цвет?"],["Беларусь","Как в Беларуси называют оладьи из тёртого картофеля?"],["Беларусь","Какой дикий бык стал символом Беловежской пущи?"],["Архитектура","Как называется округлое перекрытие здания, похожее на перевёрнутую чашу?"],["Архитектура","Как называли древнеримское сооружение, по которому вода шла в город через овраги?"],["Ялы и верфи","Как называется опора на борту лодки, в которой поворачивается весло?"],["Ялы и верфи","На чём строят корпус судна перед спуском на воду?"],["Мемы",""],["Мемы",""],["Шлакоблокунь",""],["Шлакоблокунь",""],["А помните?","Как называли сказку на плёнке, которую смотрели на стене, прокручивая кадры вручную?"],["А помните?","Что подкладывали под лист бумаги, чтобы сразу получить второй экземпляр письма?"],["Салаты","Какой сыр кладут в традиционный греческий салат?"],["Салаты","Французское слово «vinaigre» дало название винегрету. Что оно означает?"],["Беларусь","На какой реке стоит Троицкое предместье в Минске?"],["Беларусь","В какой крепости находятся Холмские ворота с двумя круглыми башнями?"],["Архитектура","Как называется венчающая колонну часть, которую часто украшают резными листьями?"],["Архитектура","Как называют круглую в плане постройку с куполом и колоннами?"],["Ялы и верфи","Как моряки называют поперечную скамью для гребца в яле?"],["Ялы и верфи","Как называется брус, который продолжает киль вверх в носовой части судна?"],["Мемы",""],["Мемы","Как зовут школьника из мема «Борщ с капусткой, но не красный»?"],["Шлакоблокунь",""],["Шлакоблокунь",""],["Новый год","Какое дерево, по словам новогодней песенки, родилось в лесу?"],["Новый год","Сколько ударов курантов мы считаем в новогоднюю полночь?"],["Новый год","У какого новогоднего фрукта есть тёзка среди чиновников Древнего Китая?"],["Новый год","Как называются праздничные искры на палочке, получившие имя в честь области в Южной Азии?"],["Новый год","Под веточкой какого растения с белыми ягодами в Англии принято целоваться на Рождество?"],["Про котов","Как по-научному называют длинные чувствительные усы кошки?"],["Про котов","Какое движение котят напоминает взрослый кот, когда мнёт плед лапками?"],["Про котов","Что кот оставляет на углу мебели, когда трётся о него щекой?"],["Про котов","Какая часть тела помогает кошке удерживать равновесие на узкой опоре, работая как противовес?"],["Про котов","За счёт чего кошачий язык на ощупь напоминает тёрку?"],["Зимняя природа","Сколько лучей у классической снежинки в форме звезды?"],["Зимняя природа","Что лиса пытается услышать под снегом, прежде чем прыгнуть в сугроб?"],["Зимняя природа","Как называют разноцветное свечение ночного неба, за которым зимой охотятся туристы в Мурманске?"],["Зимняя природа","Как называется твёрдая корка на поверхности снега, которая часто образуется после оттепели и заморозка?"],["Зимняя природа","Как называется участок открытой воды среди льда, который не замёрз из-за течения?"],["По Беларуси","В каком городе Беларуси мы можем выйти из метро на станции «Площадь Победы»?"],["По Беларуси","Какой княжеский род превратил Несвижский замок в свою резиденцию?"],["По Беларуси","Сколько копеек в одном белорусском рубле?"],["По Беларуси","Как называется самое большое по площади озеро Беларуси?"],["По Беларуси","В каком белорусском городе родился художник Марк Шагал?"],["Кино под ёлку","В какой новогодней комедии Людмила Гурченко исполнила песню «Пять минут»?"],["Кино под ёлку","В какой город вместо Павлика случайно улетел Женя Лукашин?"],["Кино под ёлку","Куда полетела семья Кевина, забыв его дома в первом фильме «Один дома»?"],["Кино под ёлку","Чей золотой шлем украли в комедии «Джентльмены удачи»?"],["Кино под ёлку","Какую аббревиатуру носит институт, где создают волшебную палочку в фильме «Чародеи»?"],["Вокруг света","Очертания какой европейской страны на карте напоминают сапог?"],["Вокруг света","Какая река дала жизнь древнеегипетским полям посреди пустыни?"],["Вокруг света","Как называется самая высокая гора Японии?"],["Вокруг света","В какой стране находится древний город инков Мачу-Пикчу?"],["Вокруг света","Какой город стал столицей Австралии, пока за это право соперничали Сидней и Мельбурн?"],["Вещи из СССР","Как называли сетчатую сумку, которую брали с собой на случай удачной покупки?"],["Вещи из СССР","В каком домашнем приборе с маленьким баллончиком простую воду превращали в газировку?"],["Вещи из СССР","Как назывался прибор в советском автобусе, которым пассажир сам пробивал дырочки в билете?"],["Вещи из СССР","Как назывался аппарат, в котором под одной крышкой объединили радиоприёмник и проигрыватель пластинок?"],["Вещи из СССР","Как называлась механическая счётная машина с ручкой, известная в СССР под именем «Феликс»?"],["На смекалку","Зажгли пять одинаковых свечей. Две сразу задули, остальные сгорели дотла. Сколько свечей осталось?"],["На смекалку","В каждом из четырёх углов комнаты сидит по коту. Каждый видит трёх других. Сколько котов в комнате?"],["На смекалку","Часы пробили шесть раз за пять секунд. Сколько секунд займут двенадцать ударов в том же темпе?"],["На смекалку","Два отца и два сына поймали по одной рыбе каждый. Всего рыб три. Как это возможно?"],["На смекалку","Пять ёлочных шаров спорят, сколько из них лгут. Первый утверждает, что лжёт ровно один шар, второй — что два, и так до пяти. Сколько шаров лгут на самом деле?"]];
+const deck=[];
 const breeds=['Британец','Снежинка','Рыжик','Феликс','Ириска','Буся'];
 function must(ok,msg='Уже поздно. Дождитесь следующего вопроса.'){if(!ok)throw new Error(msg)}
 function add(r,name,cat){
@@ -3310,9 +3422,11 @@ const packs=[
  [35,36,37,38,39], [40,41,42,43,44], [45,46,47,48,49],
  [50,52,51,53,54],[55,56,57,58,59],[60,61,62,63,64],[65,66,67,68,69],[70,71,72,73,74]
 ];
+const librarySize=1075;
+for(let start=75;start<librarySize;start+=5)packs.push([0,1,2,3,4].map(i=>start+i));
 const defaultTopics=[0,1,2,5,7,3,4,6,8,9,10,11,12,13,14];
 const answerMs=30000,pictureMs=15000,reviewMs=8000;
-const topicFor=q=>packs.findIndex(group=>group.includes(q));
+const topicFor=q=>q>=75?Math.floor(q/5):packs.findIndex(group=>group.includes(q));
 const pack=t=>packs[t];
 const titleFor=t=>deck[pack(t)[0]][0];
 const pointsFor=(q,round)=>(pack(topicFor(q)).indexOf(q)+1)*100*round;
@@ -3340,11 +3454,11 @@ function nextTitle(r){
 function selectRound(r,n){
  must(questionsLeft(r,n),'В этом раунде не осталось вопросов');
  r.phase='board';
- if(n!==r.round){r.round=n;r.roundStartedAt=Date.now()}
+ if(n!==r.round){r.round=n;r.roundStartedAt=Date.now();r.introUntil=r.roundStartedAt+9000}
 }
 function openQuestion(r,q,now=Date.now()){
  r.opening=null;r.enlarged=false;r.current=q;r.played.push(q);r.turn++;r.phase='ask';r.roundStartedAt=0;
- r.first=null;r.miss=[];r.timedOut=false;r.until=now+answerMs;r.illustrated=visualOnly(q);r.autoAt=0;r.players.forEach(p=>p.hint=null)
+ r.first=null;r.miss=[];r.timedOut=false;r.until=now+answerMs;r.illustrated=visualOnly(q)||!!deck[q][8];r.autoAt=0;r.players.forEach(p=>p.hint=null)
 }
 function showSolution(r,automatic=false,now=Date.now()){
  r.phase='reveal';r.enlarged=false;r.illustrated=true;r.until=0;
@@ -3356,10 +3470,12 @@ function nextQuestion(r){
  if(n)selectRound(r,n);else r.phase='end'
 }
 function wrong(r){
+ r.players.find(p=>p.cat===r.first).score-=pointsFor(r.current,r.round);
  r.miss.push(r.first);r.first=null;
  if(r.timedOut||r.miss.length===r.players.length)showSolution(r,r.timedOut)
 }
 function tickClock(r,now=Date.now()){
+ if(r.introUntil&&now>=r.introUntil){r.introUntil=0;r.rev++}
  if(r.opening&&now>=r.opening.until){openQuestion(r,r.opening.q,r.opening.until);r.rev++}
  if(r.phase==='ask'&&r.until){
   if(!r.illustrated&&now>=r.until-pictureMs){r.illustrated=true;r.rev++}
@@ -3391,6 +3507,8 @@ function move(r,user,a,turn){
  tickClock(r);
  const {phase,players}=r,me=players.find(p=>p.cat===user);
  must(turn===r.turn);
+ if(a==='skipIntro'){must((user==='host'||user==='presenter')&&phase==='board'&&r.introUntil);r.introUntil=0;r.rev++;return}
+ must(!r.introUntil,'Дождитесь открытия табло');
  must(!r.opening,'Вопрос уже открывается');
  if(user==='host'||user==='presenter'){
   if(a==='addTests'||a==='removeTests')return testPlayers(r,a==='addTests');
@@ -3401,7 +3519,7 @@ function move(r,user,a,turn){
   }
   if(a==='start'){
    must(phase==='lobby'&&players.length,'Дождитесь игроков');
-   r.phase='board';r.roundStartedAt=Date.now()
+   r.phase='board';r.roundStartedAt=Date.now();r.introUntil=r.roundStartedAt+9000
   }else if(/^tile\d+$/.test(a)){
    const q=Number(a.slice(4));
    must(phase==='board'&&r.rounds[r.round-1].includes(q)&&!r.played.includes(q),'Этот вопрос недоступен');
@@ -3432,12 +3550,17 @@ function move(r,user,a,turn){
    must(r.first===user&&/^hint[0123]$/.test(a),'Сначала нажмите «Я знаю!»');
    const i=+a[4];must(!me.used.includes(i)&&me.hint===null,'Одна подсказка на вопрос');
    const [,,answer,other,tip,word]=deck[r.current];
-   const initials=answer.replace(/[А-Яа-яЁё]+/g,w=>w[0].toUpperCase()+'•'.repeat(w.length-1));
+   const initials=answer.replace(/[А-Яа-яЁёA-Za-z0-9]+/g,w=>/^\d+$/.test(w)||w.length===1?'•'.repeat(w.length):w[0].toUpperCase()+'•'.repeat(w.length-1));
    const two=(Math.random()<.5?[answer,other]:[other,answer]).join('  ·  ');
    me.hint=[two,initials,tip,word][i];me.used.push(i)
   }
  }
  r.rev++
+}
+function catalogue(){return packs.map(([q],i)=>[deck[q][0],i<15?0:deck[q][7]])}
+function topicPreview(i){
+ if(!Number.isInteger(i)||!packs[i])return {error:'Тема не найдена'};
+ return {rows:packs[i].map(q=>[q,deck[q][1],deck[q][2],deck[q][6]])}
 }
 function view(r,role){
  tickClock(r);
@@ -3448,6 +3571,8 @@ function view(r,role){
  const sharedHint=speaker?.hint?{name:speaker.name,kind:speaker.used.at(-1),text:speaker.hint}:null;
  return {...r,now:Date.now(),hostAnswer:privateView&&r.phase==='ask'?current[2]:null,
   sharedHint,
+  topics:r.phase==='board'?[...new Set(r.rounds[r.round-1].map(topicFor))].map(i=>[i,titleFor(i)]):null,
+  problem:current?current.slice(0,2):null,
   hostNote:privateView&&current?current[6]:null,
   lastNote:last?{answer:last[2],note:last[6]}:null,
   answer:r.phase==='reveal'?current[2]:null,
@@ -3456,8 +3581,10 @@ function view(r,role){
 
 
 
+const isOnline=true;
 const root=document.querySelector('#root'),$=s=>document.querySelector(s),offline=false;
 const paths={
+ dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1"/>',
  dots:'<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="4"/>',
  lock:'<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>',
  paw:'<ellipse cx="5" cy="8" rx="1.7" ry="2.3" transform="rotate(-23 5 8)"/><ellipse cx="10" cy="5" rx="1.6" ry="2.2"/><ellipse cx="15.3" cy="5.5" rx="1.6" ry="2.2"/><ellipse cx="19.6" cy="9.4" rx="1.6" ry="2.2" transform="rotate(22 19.6 9.4)"/><path d="M5 18c0-2 2-3 3-5 2-3 6-3 8 .5 1 1.5 3 2.5 3 4a3.3 3.3 0 0 1-4.3 3.2c-2-.7-3.5-.8-5.8 0C6.5 21.3 5 20 5 18Z"/>',
@@ -3567,16 +3694,196 @@ function hintsFor(me,mine){
  }).join('')+'</div><small>'+(remaining===0?'Все подсказки использованы':mine?'Можно взять одну подсказку. Её увидят все.':'Откроются, когда вы отвечаете')+'</small></div>'
 }
 
+/* SHELF */
+let ownerToken='',shelfList=[],myGames=[],draft=[],focused=-1,filterGroup=-1,lookup='',returnPage='mine',pendingPage='shelf',draftName='',libraryBusy=false;
+const ownerKey='svoyak.owner.v1';
+try{ownerToken=sessionStorage.getItem(ownerKey)||''}catch{}
+const shelfActions=new Set(['shelf','random','loginOwner','storePack','catalog']);
+const groups=['Новый год','Ассорти','География','Природа','Космос','Наука','Слова','История','Еда','Спорт','Техника','Искусство','Путешествия','Кино','Логика','Книги'];
+const artCover=i=>'<span class="cover" aria-hidden="true" style="--xx:'+((i%4)*100/3)+'%;--yy:'+(Math.floor(i/4)*100/3)+'%"></span>';
+const libBtn=(op,label,cls='mini',extra='')=>'<button type="button" class="'+cls+'" data-lib="'+op+'" '+extra+'>'+label+'</button>';
+function forget(){
+ ownerToken='';shelfList=[];myGames=[];draft=[];draftName='';selected=defaultTopics.slice();
+ try{sessionStorage.removeItem(ownerKey)}catch{}
+}
+function needOwner(next='shelf'){
+ forget();pendingPage=next;
+ panel('Вход владельца','<form data-send="loginOwner"><label for="ownerPin">Введите личный код</label><input id="ownerPin" type="password" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="off" placeholder="••••" required>'+btn('loginOwner','lock','Открыть','btn light')+'</form><p class="note">Участвуете в игре?</p>'+btn('join','qr','Войти по коду комнаты','link'));
+ $('#ownerPin').focus()
+}
+async function ownerCall(event,data={}){
+ if(!isOnline){
+  if(event==='library')return {list:offline?catalogue():(await call('library')).list,saved:JSON.parse(localStorage.getItem('svoyak.local.games')||'[]')};
+  if(event==='preview')return offline?topicPreview(data.topic):call('preview',data);
+  if(event==='saveGame'||event==='removeGame'){
+   const saved=event==='saveGame'?[{...data,id:String(Date.now())},...myGames]:myGames.filter(g=>g.id!==data.id);
+   localStorage.setItem('svoyak.local.games',JSON.stringify(saved));return {saved}
+  }
+  return {}
+ }
+ const res=await call(event,{owner:ownerToken,...data});
+ if(res.locked){needOwner();throw Error('Для продолжения введите код владельца')}
+ return res
+}
+async function openShelf(page){
+ if(isOnline&&!ownerToken)return needOwner(page);
+ const info=await ownerCall('library');
+ shelfList=info.list;myGames=info.saved;
+ filterGroup=-1;lookup='';focused=-1;
+ if(page==='random')return newDraft();
+ if(page==='catalog')return browse();
+ if(page==='practice'||page==='create'){selected=defaultTopics.slice();return action(page)}
+ mine()
+}
+async function shelfAction(a,b){
+ if(libraryBusy)return;
+ libraryBusy=true;
+ try{
+  if(a==='loginOwner'){
+   const pin=$('#ownerPin').value;
+   if(!/^\d{4}$/.test(pin))throw Error('Введите четыре цифры');
+   const res=await call('ownerLogin',{pin});
+   if(!$('#ownerPin'))return;
+   ownerToken=res.owner;try{sessionStorage.setItem(ownerKey,ownerToken)}catch{}
+   return await openShelf(pendingPage)
+  }
+  if(a==='storePack'){
+   const title=$('#draftName').value.trim();must(title,'Введите название');
+   const res=await ownerCall('saveGame',{title,ids:draft});
+   myGames=res.saved;mine();notify('Подборка сохранена');return
+  }
+  return await openShelf(a)
+ }finally{libraryBusy=false}
+}
+function shelfShell(tab,body){
+ const heading=tab==='mine'?'Мои свояки':tab==='edit'?'Собрать игру':focused>=0?'Заменить тему':'База вопросов';
+ display('books',nav('home','В меню')+'<section class="book"><header class="bookHeader"><div>'+smallLogo()+'<h2>'+heading+'</h2></div>'+libBtn('signout',ic('lock')+'Выйти','signout')+'</header><div class="bookTabs">'+
+ [['mine','Мои свояки'],['edit','Собрать игру'],['browse','База вопросов']].map(([key,title])=>libBtn(key,title,'bookTab','aria-pressed="'+(key===tab)+'"')).join('')+'</div>'+body+'</section>');
+ window.scrollTo(0,0)
+}
+const holidayGame={title:'Новогодний свояк',ids:defaultTopics};
+function mine(){
+ focused=-1;
+ const games=[holidayGame,...myGames];
+ const card=(g,i)=>'<article class="collection">'+artCover(i?shelfList[g.ids[0]][1]:0)+'<div class="cardText"><span class="cardMeta">'+modeTitle(g.ids.length/5)+'</span><h3>'+esc(g.title)+'</h3><p>'+g.ids.slice(0,3).map(t=>esc(shelfList[t][0])).join(' · ')+' и ещё '+(g.ids.length-3)+'</p><div class="cardBtns">'+libBtn('play'+i,ic('play')+'Играть','mini primary')+libBtn('test'+i,'С тестовыми','mini')+libBtn('copy'+i,'Темы','mini')+(i?libBtn('delete'+i,ic('close'),'mini trash','aria-label="Удалить подборку"'):'')+'</div></div></article>';
+ shelfShell('mine','<div class="collections">'+card(holidayGame,0)+'<article class="collection shuffle">'+artCover(1)+'<div class="cardText"><span class="cardMeta">'+shelfList.length+' тем · '+shelfList.length*5+' вопросов</span><h3>Случайная игра</h3><p>Новые темы вперемешку. Выберите от одного до трёх раундов.</p><div class="cardBtns">'+libBtn('new',ic('dice')+'Собрать','mini primary')+libBtn('browse','Вся база','mini')+'</div></div></article>'+myGames.map((g,i)=>card(g,i+1)).join('')+'</div>')
+}
+function shuffled(a){
+ const v=a.slice();
+ for(let i=v.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[v[i],v[j]]=[v[j],v[i]]}
+ return v
+}
+function draw(count,skip=[]){
+ if(!count)return [];
+ const bins=new Map();
+ const key=i=>shelfList[i][0].split(' · ').at(-1).toLowerCase();
+ const seen=new Set(skip.map(key));
+ for(const [i,[,g]] of shelfList.entries()){
+  if(i<15||seen.has(key(i)))continue;
+  if(!bins.has(g))bins.set(g,[]);
+  bins.get(g).push(i)
+ }
+ const out=[];
+ while(out.length<count){
+  const pool=shuffled([...bins.values()].filter(b=>b.length));
+  if(!pool.length)throw Error('Недостаточно тем');
+  for(const list of pool){
+   const id=list.splice(Math.floor(Math.random()*list.length),1)[0];
+   if(seen.has(key(id)))continue;
+   seen.add(key(id));out.push(id);
+   if(out.length===count)break
+  }
+ }
+ return shuffled(out)
+}
+function newDraft(){draftName='';draft=draw(15);editor()}
+function slot(id,n){
+ return '<div class="topicSlot">'+libBtn('replace'+n,artCover(shelfList[id][1])+'<span>'+esc(shelfList[id][0])+'</span>','topicName','title="Заменить тему"')+
+ libBtn('swap'+n,'⇄','swap','aria-label="Поменять местами" aria-pressed="'+(swapFrom===n)+'"')+libBtn('see'+id,ic('full'),'see','aria-label="Вопросы и ответы"')+'</div>'
+}
+let swapFrom=-1;
+function editor(keep=false){
+ focused=-1;if(!keep)swapFrom=-1;
+ const n=draft.length/5,top=keep?window.scrollY:0;
+ const tools='<div class="editTools"><div class="counts">'+[1,2,3].map(i=>libBtn('length'+i,i+(i===1?' раунд':' раунда'),'mini','aria-pressed="'+(i===n)+'"')).join('')+'</div>'+libBtn('reroll',ic('dice')+'Другие темы','mini primary')+'</div>';
+ const board='<div class="packColumns" style="--n:'+n+'">'+Array.from({length:n},(_,i)=>'<section><h3>Раунд '+(i+1)+'</h3>'+draft.slice(i*5,i*5+5).map((id,j)=>slot(id,i*5+j)).join('')+'</section>').join('')+'</div>';
+ const save='<form data-send="storePack" class="packFooter"><input id="draftName" type="text" maxlength="42" aria-label="Название подборки" placeholder="Название подборки" value="'+esc(draftName)+'">'+btn('storePack','ok','Сохранить','mini')+libBtn('trial','С тестовыми','mini')+libBtn('go',ic('play')+'Играть','mini primary')+'</form>';
+ shelfShell('edit',tools+'<p class="subline">'+(swapFrom<0?'Нажмите на тему для замены. Кнопка ⇄ меняет две темы местами.':'Нажмите ⇄ у второй темы.')+'</p>'+board+save);
+ $('#draftName').oninput=e=>draftName=e.target.value;
+ if(keep)window.scrollTo(0,top)
+}
+function browse(){
+ const opts=groups.map((g,i)=>shelfList.some(p=>p[1]===i)?'<option value="'+i+'" '+(i===filterGroup?'selected':'')+'>'+g+'</option>':'').join('');
+ const info=focused>=0?'<div class="pickNote">Вместо «'+esc(shelfList[draft[focused]][0])+'» '+libBtn('one','Случайная тема','mini primary')+libBtn('edit','Отмена')+'</div>':'';
+ shelfShell('browse',info+'<div class="searchLine"><input id="topicSearch" type="search" aria-label="Искать тему" placeholder="Поиск по названию темы" value="'+esc(lookup)+'"><select id="groupSelect" aria-label="Раздел"><option value="-1">Все разделы</option>'+opts+'</select><b id="found"></b></div><div class="catalogList"></div>');
+ $('#topicSearch').oninput=e=>{lookup=e.target.value;fillList()};
+ $('#groupSelect').onchange=e=>{filterGroup=Number(e.target.value);fillList()};
+ fillList()
+}
+function fillList(){
+ const norm=x=>x.toLowerCase().replaceAll('ё','е').trim();
+ const list=shelfList.map(([title,g],i)=>({title,g,i})).filter(v=>(filterGroup===-1||filterGroup===v.g)&&norm(v.title).includes(norm(lookup)));
+ $('#found').textContent='Тем — '+list.length+' · Вопросов — '+list.length*5;
+ $('.catalogList').innerHTML=list.map(({title,g,i})=>{
+  const taken=focused>=0&&draft.includes(i);
+  return '<div class="catalogItem">'+libBtn((focused<0?'see':'use')+i,artCover(g)+'<span><small>'+groups[g]+'</small>'+esc(title)+'</span>','topicName',taken?'disabled':'')+(focused<0?libBtn('with'+i,'+','see','aria-label="Собрать игру с этой темой"'):libBtn('see'+i,ic('full'),'see','aria-label="Вопросы и ответы"'))+'</div>'
+ }).join('')||'<p class="emptyList">Тем с таким названием нет. Попробуйте другое слово.</p>'
+}
+async function preview(i){
+ const {rows}=await ownerCall('preview',{topic:i});
+ const d=document.createElement('dialog');d.className='bookPreview';
+ d.innerHTML='<header><h2>'+esc(shelfList[i][0])+'</h2><button aria-label="Закрыть">'+ic('close')+'</button></header>'+
+ rows.map(([q,prompt,answer,note],n)=>'<article><small>'+(n+1)*100+'</small><div><b>'+esc(prompt||'Угадайте по картинке')+'</b><strong>✓ '+esc(answer)+'</strong><p>'+esc(note)+'</p></div>'+pictureOf(q)+'</article>').join('');
+ (document.fullscreenElement||document.body).append(d);d.querySelector('header button').onclick=()=>d.close();
+ d.onclose=()=>d.remove();d.showModal()
+}
+root.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-lib]');if(!b||b.disabled||libraryBusy)return;
+ const [,a,k]=/^([a-z]+)(\d*)$/.exec(b.dataset.lib),n=Number(k);
+ const g=[holidayGame,...myGames][n];
+ libraryBusy=true;
+ try{
+  if(a==='signout'){try{await ownerCall('logout')}finally{forget();menu()}return}
+  if(a==='mine')return mine();
+  if(a==='browse'){focused=-1;lookup='';filterGroup=-1;return browse()}
+  if(a==='new'||a==='edit'&&!draft.length)return newDraft();
+  if(a==='edit')return editor();
+  if(a==='copy'){draft=g.ids.slice();draftName=g.title;return editor()}
+  if(a==='length'){draft=n*5<=draft.length?draft.slice(0,n*5):draft.concat(draw(n*5-draft.length,draft));return editor(true)}
+  if(a==='reroll'){draft=draw(draft.length,draft);swapFrom=-1;return editor(true)}
+  if(a==='swap'){
+   if(swapFrom===-1)swapFrom=n;
+   else{[draft[swapFrom],draft[n]]=[draft[n],draft[swapFrom]];swapFrom=-1}
+   return editor(true)
+  }
+  if(a==='replace'){focused=n;lookup='';filterGroup=-1;return browse()}
+  if(a==='with'){draftName='';draft=[n,...draw(14,[n])];return editor()}
+  if(a==='one'||a==='use'){draft[focused]=a==='one'?draw(1,draft)[0]:n;return editor()}
+  if(a==='see')return await preview(n);
+  if(a==='delete'){
+   if(!confirm('Удалить подборку «'+g.title+'»?'))return;
+   myGames=(await ownerCall('removeGame',{id:g.id})).saved;return mine()
+  }
+  if(['test','play','trial','go'].includes(a)){
+   selected=(a==='play'||a==='test'?g.ids:draft).slice();
+   return await action(a==='trial'||a==='test'?'practice':'create')
+  }
+ }catch(err){notify(err.message)}finally{libraryBusy=false}
+});
+
+/* END SHELF */
 function menu(){
  root.className='home';
- root.innerHTML=nav('rules','Как играть')+'<section class="hero"><div class="strap">Новогодняя викторина</div><h1 class="mark"><b class="one">Свояк</b><svg class="rays" viewBox="0 0 55 95">'+rays+'</svg><svg class="rays r" viewBox="0 0 55 95">'+rays+'</svg>'+
+ root.innerHTML=nav('rules','Как играть')+'<section class="hero"><div class="strap">Семейная викторина</div><h1 class="mark"><b class="one">Свояк</b><svg class="rays" viewBox="0 0 55 95">'+rays+'</svg><svg class="rays r" viewBox="0 0 55 95">'+rays+'</svg>'+
  '<svg class="swoop" viewBox="0 0 450 46"><path fill="#ffce55" d="M3 40C70 9 283-15 436 18Q455 22 447 31Q444 35 431 32C282 6 132 18 5 45Q-3 46 3 40Z"/></svg>'+
- sparkle(2,8,2.2)+sparkle(87,-9,3.8)+sparkle(92,14,1.3)+sparkle(9,86,3.6)+sparkle(6,76,1.4)+'</h1><div class="actions">'+btn('create','play','Создать комнату')+btn('join','qr','Войти по коду','btn light')+'</div><div class="extraActions">'+btn('topics','topics','Выбрать темы','link')+'</div></section>';
+ sparkle(2,8,2.2)+sparkle(87,-9,3.8)+sparkle(92,14,1.3)+sparkle(9,86,3.6)+sparkle(6,76,1.4)+'</h1><div class="actions">'+btn('shelf','topics','Мои свояки')+btn('join','qr','Войти по коду','btn light')+'</div><div class="extraActions">'+btn('random','dice','Случайная игра','link')+'</div></section>';
  root.querySelector('nav').insertAdjacentHTML('beforeend',InkStage.picker());InkStage.winterLights(root)
 }
 root.addEventListener('click',async e=>{
  const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;
  const a=b.dataset.do;
+ b.closest('dialog.ctrl')?.close();
+ if(a==='hideCtrl')return;
  if(a==='sound'){sound=!sound;b.innerHTML=ic(sound?'sound':'mute');b.setAttribute('aria-label',(sound?'Выключить':'Включить')+' звук');clickSound();return}
  clickSound();
  try{if(a==='full'){if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();return}
@@ -3592,10 +3899,15 @@ artworkCaptions.push(...["Ребус из двух частей","Ребус и�
 artworkCaptions[87]='Полная версия мема';
 const answerArt={0:7,5:87,8:22};
 const questionArt=[0,1,2,3,4,58,53,8,9,10,11,12,13,14,15,16,17,18,19,54,55,24,25,26,27,28,29,30,31,32,33,59,60,56,57,38,39,40,41,42,43,44,45,46,47,48,49,50,61,52,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86];
+for(let q=75;q<librarySize;q++){questionArt[q]=q+1000;artworkCaptions[q+1000]='Картинка к вопросу'}
+function pictureAttrs(id){
+ const bg=id>=1075?' style="background-image:url(drawings/card'+(id-1000)+'.webp);background-size:cover;background-position:center"':'';
+ return 'class="'+pictureClass(id)+'"'+bg
+}
 function pictureOf(i,revealed=false){
  const id=revealed?(answerArt[i]??questionArt[i]):questionArt[i];
- if(audience())return '<span class="picZoom" role="img" aria-label="'+artworkCaptions[id]+'"><span class="'+pictureClass(id)+'"></span></span>';
- return '<button type="button" class="picZoom" data-picture="'+id+'" aria-label="Увеличить. '+artworkCaptions[id]+'"><span class="'+pictureClass(id)+'"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>'
+ if(audience())return '<span class="picZoom" role="img" aria-label="'+artworkCaptions[id]+'"><span '+pictureAttrs(id)+'></span></span>';
+ return '<button type="button" class="picZoom" data-picture="'+id+'" aria-label="Увеличить. '+artworkCaptions[id]+'"><span '+pictureAttrs(id)+'></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6"/></svg></button>'
 }
 function closeArt(){document.querySelector('.artModal')?.close()}
 document.addEventListener('click',e=>{
@@ -3603,7 +3915,7 @@ document.addEventListener('click',e=>{
  const id=Number(target.dataset.picture);if(!artworkCaptions[id])return;
  const d=document.createElement('dialog');d.className='artModal';
  d.setAttribute('aria-label',artworkCaptions[id]);
- d.innerHTML='<span class="'+pictureClass(id)+'" role="img" aria-label="'+artworkCaptions[id]+'"></span><button aria-label="Закрыть картинку">×</button>';
+ d.innerHTML='<span '+pictureAttrs(id)+' role="img" aria-label="'+artworkCaptions[id]+'"></span><button aria-label="Закрыть картинку">×</button>';
  (document.fullscreenElement||document.body).append(d);d.addEventListener('close',()=>d.remove(),{once:true});
  d.onclick=()=>d.close();d.showModal()
 });
@@ -4153,6 +4465,7 @@ function remoteScores(r,end=false){
  return '<section class="remoteScores'+(end?' finalScores':'')+'">'+rows.join('')+'</section>'
 }
 function remoteRound(r){
+ if(r.introUntil)return tiles(r,true)+btn('skipIntro','play','Перейти к табло','btn light mainRemote')+remoteScores(r);
  const locked=r.opening?'disabled':'';
  return tiles(r,true)+'<div class="remoteFoot">'+roundControls(r)+btn('finish','star','Итоги игры','link finishEarly',locked)+'</div>'+remoteScores(r)+lastExplanation(r)
 }
@@ -4166,9 +4479,9 @@ function remoteQuestion(r){
   actions=btn('next','play',nextTitle(r),'btn light mainRemote')
  }else if(who){
   status=(r.timedOut?'Время вышло. Оцените ответ · ':'Отвечает ')+esc(who.name);
-  actions='<div class="verdict">'+btn('yes','ok','Засчитать +'+cost,'btn accept')+btn('no','close','Мимо','btn reject')+'</div>'
+  actions='<div class="verdict">'+btn('yes','ok','Засчитать +'+cost,'btn accept')+btn('no','close','Мимо −'+cost,'btn reject')+'</div>'
  }else{
-  status=missed?(r.timedOut?'Время вышло. Ждём других игроков':'Мимо. Ждём других игроков'):'Ждём нажатия кнопки';
+  status=missed?'Мимо −'+cost+' · Кто ещё знает?':'Ждём нажатия кнопки';
   actions=btn('reveal','','Показать ответ всем','btn light mainRemote')
  }
  const zoom=showArt(r)&&!shown&&!who&&!visualOnly(q)?btn(r.enlarged?'zoomOut':'zoomIn','full',r.enlarged?'Уменьшить на экране':'Увеличить на экране','link remoteZoom'):'';
@@ -4199,6 +4512,15 @@ function remoteSettings(){
  d.className='hostDialog remoteDialog';
  d.innerHTML='<button type="button" class="dismiss25" aria-label="Закрыть">×</button><h2>Пульт ведущего</h2><p>Комната '+room.code+' · '+room.rounds.length+' × 25 вопросов</p><p>Если телефон недоступен, нажмите H на клавиатуре компьютера или удерживайте общий экран две секунды.</p><button class="pill release">Вернуть управление на компьютер</button>'+
  (room.phase==='lobby'?'<button class="link stopRoom">Закрыть комнату</button>':'');
+ const hasExtras=room.players.some(p=>p.cat>2);
+ d.querySelector('h2').insertAdjacentHTML('afterend','<div class="remotePrefs">'+(hasExtras?'':'<select aria-label="Стиль игры" class="stylePicker phoneStyle">'+['Мультфильм','Пиксели','Открытка'].map((title,i)=>'<option value="'+(12+i)+'" '+(12+i===(room.style||12)?'selected':'')+'>'+title+'</option>').join('')+'</select>')+InkStage.picker()+'<button class="pill setPrefs">Применить</button></div><div class="pairError" role="status"></div>');
+ d.querySelector('.setPrefs').onclick=async()=>{
+  const session=token;
+  try{
+   const fresh=await call('place',{place:d.querySelector('.picker').value,style:Number(d.querySelector('.phoneStyle')?.value||12)});
+   if(token===session)update(fresh);d.close()
+  }catch(e){d.querySelector('.pairError').textContent=e.message}
+ };
  document.body.append(d);
  d.addEventListener('close',()=>d.remove(),{once:true});
  d.querySelector('.dismiss25').onclick=()=>d.close();
@@ -4228,14 +4550,16 @@ async function pairedAction(a){
  }finally{busy=false}
 }
 function recoverControls(){
- if(!audience()||document.querySelector('dialog[open]'))return;
+ if(role!=='host'||!room||document.querySelector('dialog[open]'))return;
+ const ctrl=root.querySelector('dialog.ctrl');
+ if(ctrl){ctrl.showModal();return}
  privatePanel()
 }
 window.addEventListener('keydown',e=>{if(!e.repeat&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.code==='KeyH')recoverControls()});
 let recoverTimer;
 function cancelRecovery(){clearTimeout(recoverTimer)}
 root.addEventListener('pointerdown',e=>{
- if(!audience()||!e.isPrimary||e.button!==0)return;
+ if(!room||role!=='host'||!e.isPrimary||e.button!==0||document.querySelector('dialog[open]'))return;
  cancelRecovery();recoverTimer=setTimeout(recoverControls,1800)
 });
 for(const event of ['pointerup','pointercancel','blur'])window.addEventListener(event,cancelRecovery);
@@ -4385,6 +4709,10 @@ function clocks(){
   if(room.rev!==localGame.rev){refreshSample();return}
  }
  tickDesk();
+ if(room.introUntil){const left=String(Math.max(0,Math.ceil((room.introUntil-gameNow())/1000)));for(const e of root.querySelectorAll('.introLeft'))if(e.textContent!==left)e.textContent=left}
+ const remaining=room.until-gameNow();
+ const windowSize=room.phase==='ask'&&room.current>=75&&room.current<=79?(remaining>20000?'small':remaining>10000?'mid':'large'):'full';
+ if(document.documentElement.dataset.fragment!==windowSize)document.documentElement.dataset.fragment=windowSize;
  const deadline=room.until||room.autoAt;
  if(!deadline)return;
  const left=Math.max(0,deadline-gameNow()),secs=Math.ceil(left/1000);
@@ -4408,6 +4736,7 @@ function lastExplanation(r){
 
 function tiles(r,phone=false){
  const topics=roundTopics(r),pool=r.rounds[r.round-1],remaining=questionsLeft(r);
+ if(r.introUntil)return '<section class="atlas24 intro38'+(phone?' portable':'')+'" aria-label="Темы раунда"><header><i>✦</i><b>Раунд '+r.round+'</b><i>✦</i></header><ol>'+topics.map((id,j)=>'<li style="--i:'+j+'"><em>'+(j+1)+'</em>'+esc(titleFor(id))+'</li>').join('')+'</ol><div class="introFoot">До табло <b class="introLeft">'+Math.max(0,Math.ceil((r.introUntil-gameNow())/1000))+'</b> сек</div></section>';
  const canPick=role==='host'||role==='presenter';
  const title=r.opening?'Открываем вопрос…':canPick?'Выберите вопрос':'Ведущий выбирает вопрос';
  return '<section class="atlas24'+(phone?' portable':'')+'" aria-label="Табло раунда"><header><i>✦</i><b>Раунд '+r.round+'</b><i>✦</i></header><div class="boardGrid">'+topics.map(t=>{
@@ -4429,7 +4758,7 @@ const widePictures={"18":"meme32b","19":"meme32c","53":"rebus31a","54":"pipidast
 const rebusSource=(q,answered=false)=>'drawings/'+widePictures[answered?answerArt[q]:questionArt[q]]+'.webp';
 const fullScreenArt=r=>r.phase==='ask'?visualOnly(r.current):r.phase==='reveal'&&!!widePictures[answerArt[r.current]];
 const pictureTurn=()=>room.turn+'/'+room.phase;
-const pictureClass=id=>'illustration ill'+id+(widePictures[id]?' wideArt':'');
+const pictureClass=id=>'illustration ill'+id+(id>=1075&&id<=1079?' fragment':'')+(widePictures[id]?' wideArt':'');
 function updateRebusView(){
  syncPictureFrame();
  const surface=root.querySelector('.rebusView')||activeStage.el;
@@ -4469,8 +4798,7 @@ function syncPictureFrame(){
   frame.setAttribute('aria-label',(question?question+' ':'')+'Показать управление игрой');
   const controls=()=>{
    if(!frame.isConnected||audience())return;
-   activeStage.showControls=pictureTurn();
-   updateRebusView()
+    recoverControls()
   };
   frame.onclick=controls;
   frame.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();controls()}}
@@ -4485,7 +4813,7 @@ document.addEventListener('keydown',e=>{
 });
 
 
-function durationKey(){return [room.code,room.round,room.turn,room.phase,room.first,room.miss.length,room.illustrated,room.timedOut,room.opening?.q,room.sharedHint?.kind].join('/')}
+function durationKey(){return [room.code,room.round,room.turn,room.phase,room.first,room.miss.length,room.illustrated,room.timedOut,room.introUntil,room.opening?.q,room.sharedHint?.kind].join('/')}
 function playInk(i,q,reveal,leader){
  const board=room.phase==='board',who=room.first;
  const partyList=room.players.slice().sort((a,b)=>a.cat-b.cat);
@@ -4495,7 +4823,7 @@ function playInk(i,q,reveal,leader){
  const fresh=activeStage?.castKey!==castKey||!activeStage.el.isConnected;
  if(!fresh&&activeStage.key===key)return;
  if(fresh){
-  display(audience()?'host train audience':'host train','<div id="gameSet"></div>'+(audience()?'':'<div class="ctrl"></div>'));
+  display(audience()?'host train audience':'host train','<div id="gameSet"></div>'+(audience()?'':'<dialog class="ctrl" aria-label="Управление ведущего"></dialog>'));
   const demoBuzz=j=>{
    if(busy||room.phase!=='ask'||room.first!=null)return;
    const actor=partyList[j].cat;
@@ -4530,9 +4858,9 @@ function playInk(i,q,reveal,leader){
 
  const cost=board?0:pointsFor(i,room.round);
  if(!audience()){
- const ctrl=board?roundControls(room):reveal?btn('next','play',nextTitle(room),'btn light'):(leader?btn('yes','ok','Верно','btn light')+btn('no','close','Мимо'):btn('reveal','','Ответ для всех','pill wide'))+peekBtn();
+ const ctrl=room.introUntil?btn('skipIntro','play','Перейти к табло','btn light'):board?roundControls(room):reveal?btn('next','play',nextTitle(room),'btn light'):(leader?btn('yes','ok','Верно','btn light')+btn('no','close','Мимо −'+cost):btn('reveal','','Ответ для всех','pill wide'))+peekBtn();
  const stylePicker='<select aria-label="Стиль игры" class="stylePicker">'+[12,13,14].map((n,j)=>'<option value="'+n+'" '+(n===inkStyle?'selected':'')+'>'+['Мультфильм','Пиксели','Открытка'][j]+'</option>').join('')+'</select>';
- $('.ctrl').innerHTML=btn('quit','back','Завершить','link')+ctrl+privateButton()+(extra?'':stylePicker)+(inkStyle===12?InkStage.picker():'')+toolsBar();
+ $('.ctrl').innerHTML='<b>Пульт ведущего</b>'+btn('hideCtrl','close','','pill','aria-label="Скрыть пульт"')+btn('quit','back','Завершить','link')+ctrl+privateButton()+(extra?'':stylePicker)+(inkStyle===12?InkStage.picker():'')+toolsBar();
  if(!extra)document.querySelector('.stylePicker:not(.picker)').onchange=e=>{inkStyle=+e.target.value;render()};
  }
  el.classList.toggle('selecting',board);
@@ -4546,7 +4874,7 @@ function playInk(i,q,reveal,leader){
  el.querySelector('.inkCategory').textContent=board?'':q[0]+'   ·   '+cost;
  const last=room.miss.at(-1),miss=!board&&last!=null&&who==null,party=reveal&&who!=null;
  st.flag.classList.toggle('first',!!leader&&!reveal);st.prompt.classList.toggle('answer',reveal);st.prompt.classList.add('gamePrompt');
- const notice=board?'':party?'Верно!  +'+cost:reveal?(room.timedOut?'Время вышло':'Правильный ответ'):leader?(room.timedOut?'Время вышло · ':'Отвечает ')+leader.name:miss?(room.timedOut?'Время вышло! Кто ещё знает?':'Мимо! Кто ещё знает?'):'';
+ const notice=board?'':party?'Верно!  +'+cost:reveal?(room.timedOut?'Время вышло':'Правильный ответ'):leader?(room.timedOut?'Время вышло · ':'Отвечает ')+leader.name:miss?('Мимо! −'+cost+' · Кто ещё знает?'):'';
  const player=board?-1:partyList.findIndex(p=>p.cat===(miss?last:who)),action=party?'cheer':leader?'hit':miss?'miss':'wait';
  const reaction=room.turn+'/'+player+'/'+action;
  if(a.reaction!==reaction||board)motion.set({board,turn:room.turn,transition:room.round>1&&a.round===1,returning:room.round===1&&a.round>1,player,action});
@@ -4582,35 +4910,9 @@ const smallLogo=()=>'<div class="brand">'+ic('spark')+'Свояк'+ic('spark')+'
 function display(cl,markup){closeArt();root.className=cl;root.innerHTML=markup}
 const panel=(title,body,back='home',caption='В меню')=>display('interior',nav(back,caption)+'<section class="pane">'+smallLogo()+'<h2>'+title+'</h2>'+body+'</section>');
 function instructions(){
- panel('Как играть','<div class="instructions"><p><b>1</b>В раунде 5 тем по 5 вопросов. Ведущий создаёт комнату и нажимает «Ведущему». Для управления с телефона нужно отсканировать отдельный QR-код и ввести код с телефона на компьютере.</p><p><b>2</b>Игроки сканируют QR-код телефоном, вводят имя и выбирают котика.</p><p><b>3</b>Кто первым нажмёт «Я знаю!», отвечает вслух. Можно выбрать два варианта ответа, первые буквы, намёк или одно слово. Каждая подсказка доступна один раз за игру. За вопрос можно взять одну. Её увидят все.</p><p><b>4</b>Ведущий выбирает вопрос на телефоне или на общем экране. Игроки только видят табло. Оценивать ответы и переключать раунды можно с пульта. На вопрос у всех вместе 30 секунд. Картинка появится за 15 секунд до конца. В «Мемах» и «Шлакоблокуне» сразу появится картинка на весь экран. В «Мемах» вопрос появится внизу картинки и на телефоне. Если вопроса нет, назовите мем или фразу. В «Шлакоблокуне» соедините два слова в одно. Если играете без пульта, нажмите на картинку, чтобы вернуть управление. Если никто не нажал кнопку, ответ откроется на 8 секунд. Затем игра вернётся к табло.</p></div>'+(offline?'':'')+btn('home','ok','Понятно','btn light'));
+ panel('Как играть','<div class="instructions"><p><b>1</b>В раунде 5 тем по 5 вопросов. Ведущий создаёт комнату и нажимает «Ведущему». Для управления с телефона нужно отсканировать отдельный QR-код и ввести код с телефона на компьютере.</p><p><b>2</b>Игроки сканируют QR-код телефоном, вводят имя и выбирают котика.</p><p><b>3</b>Кто первым нажмёт «Я знаю!», отвечает вслух. Верный ответ приносит стоимость вопроса, ошибка отнимает столько же. Счёт может стать отрицательным. Можно выбрать два варианта ответа, первые буквы, намёк или одно слово. Каждая подсказка доступна один раз за игру. За вопрос можно взять одну. Её увидят все.</p><p><b>4</b>Ведущий выбирает вопрос на телефоне или на общем экране. Игроки только видят табло. Оценивать ответы и переключать раунды можно с пульта. На вопрос у всех вместе 30 секунд. Картинка появится за 15 секунд до конца. Вопросы на узнавание начинаются с картинки. В теме «Узнай по фрагменту» её видимая часть растёт каждые 10 секунд. В «Мемах» вопрос появится внизу картинки и на телефоне. Если вопроса нет, назовите мем или фразу. В «Шлакоблокуне» соедините два слова в одно. Для управления без телефона нажмите H или удерживайте экран две секунды. Если никто не нажал кнопку, ответ откроется на 8 секунд. Затем игра вернётся к табло.</p></div>'+(offline?'':'')+btn('home','ok','Понятно','btn light'));
 }
-let savedOrder25=defaultTopics.slice(),order25,roundCount,chosen25;
-const modes=['oneRound','twoRounds','threeRounds'];
 function modeTitle(n){return n+(n===1?' раунд':' раунда')+' · '+25*n+' вопросов'}
-function topics(){
- order25=savedOrder25.slice();roundCount=selected.length/5;chosen25=null;
- panel('Темы игры','<div class="gameLength">'+[3,2,1].map(n=>btn(modes[n-1],'',modeTitle(n),'modeOption')).join('')+'</div><p class="note">В раунде 5 тем по 5 вопросов. Выберите две темы, чтобы поменять их местами.</p><div class="choices rounds25"></div>'+btn('save','ok','Готово','btn','id="save"'));
- fillTopics()
-}
-function fillTopics(){
- document.querySelectorAll('.gameLength button').forEach(b=>b.setAttribute('aria-pressed',modes[roundCount-1]===b.dataset.do));
- $('.rounds25').innerHTML=[0,1,2].map(col=>'<div class="topicList'+(col>=roundCount?' spare':'')+'"><b>'+(col>=roundCount?'В запасе':'Раунд '+(col+1))+'</b>'+order25.slice(col*5,col*5+5).map((id,j)=>{
-  const pos=col*5+j;
-  return btn('pick'+pos,'',titleFor(id)+'<span aria-hidden="true">⇄</span>','choice','aria-pressed="'+(chosen25===pos)+'"')
- }).join('')+'</div>').join('')
-}
-
-function swapTopic(pos){
- if(chosen25===null)chosen25=pos;
- else{
-  [order25[chosen25],order25[pos]]=[order25[pos],order25[chosen25]];
-  chosen25=null
- }
- fillTopics();
- $('.rounds25 [data-do=pick'+pos+']').focus({preventScroll:true})
-}
-
-
 function codePage(){
  panel('Войти по коду','<form data-send="openCode"><label for="code">Код комнаты</label><input id="code" type="text" inputmode="numeric" autocomplete="off" placeholder="000000" maxlength="6" required>'+(offline?'<p class="note">Код для примера — 2027</p>':'')+btn('openCode','qr','Продолжить')+'</form>');
  $('#code').focus();
@@ -4651,7 +4953,7 @@ function lobby(){
  '<h2>Собираем компанию</h2><p class="sub">'+(offline?'Попробуйте начать раунд или загляните на экран игрока.':'Наведите камеру телефона на QR-код или откройте игру и введите код комнаты.')+'</p>'+
  '<div class="count">Игроки <em>'+n+' / 6</em></div>'+
  (offline?btn('castsize','paw',room.players.length===3?'Все шесть котиков':'Три котика','link demoSize'):testToggle(room))+(n?people(room.players):'<div class="waiting">'+cat(0)+'<span>Ждём первого игрока…</span></div>')+
- (audience()?'':'<div class="launch">'+btn('start','play','Начать игру','btn',n?'':'disabled')+peekBtn()+privateButton()+'</div>')+'</div></div>')
+ (audience()?'':'<div class="launch">'+btn('start','play','Начать игру','btn',n?'':'disabled')+peekBtn()+privateButton()+'</div><p class="panelHelp">Пульт без телефона — H или удержание экрана 2 секунды</p>')+'</div></div>')
 }
 function render(){
  syncDesk();
@@ -4664,6 +4966,7 @@ if(role==='presenter'){
   return remoteScreen(room)
  }
  if(room.phase==='lobby')return lobby();
+ clocks();
  const host=role==='host',me=room.players.find(p=>p.cat===role),leader=room.players.find(p=>p.cat===room.first);
  if(room.phase==='end'){
   const ranks=room.players.slice().sort((a,b)=>b.score-a.score);
@@ -4676,7 +4979,7 @@ if(role==='presenter'){
  const problem='<div class="prompt illustrated '+(q[1].length>49?'long':'')+(visualOnly(i)?' riddle':showArt(room)?'':' textOnly')+'"><span>'+q[1]+'</span>'+(showArt(room)?pictureOf(i,reveal):'')+'</div>';
  const answer='<div class="answer"><small>Правильный ответ</small>'+esc(room.answer||'')+'</div>';
  const mine=role===room.first,missed=room.miss.includes(role);
- const state=mine?'Ваш ход!':leader?'Отвечает '+esc(leader.name):missed?(room.timedOut&&room.miss.at(-1)===role?'Время вышло':'Ход других игроков'):'Я знаю!';
+ const state=mine?'Ваш ход!':leader?'Отвечает '+esc(leader.name):missed?('Мимо −'+pointsFor(i,room.round)):'Я знаю!';
  const accessories=room.sharedHint?hintNotice(room):room.timedOut?'':hintsFor(me,mine);
  const live=timeTag()+'<div class="rim '+(mine?'go':leader||missed?'wait':'')+'">'+btn('buzz',mine?'ok':leader||missed?'':'bolt',state,'buzzer',mine||leader||missed?'disabled':'')+'</div>'+(mine?'<div class="speak">'+(room.timedOut?'Время вышло. Ждём решения ведущего.':'Ответьте вслух')+'</div>':'')+accessories;
  display('phone', '<section class="mobile"><header>'+cat(me.cat)+'<b>'+esc(me.name)+'</b><span>'+ic('star')+me.score+'</span></header>'+info+problem+(reveal?answer+timeTag()+'<p class="sub">Дождитесь следующего вопроса</p>':live)+(offline?btn('hostView','back','К ведущему','link'):'')+'</section>')
@@ -4708,7 +5011,7 @@ function stopSocket(){
 function tempo(){
  if(!room||!token)return;
  let delay=document.hidden?18000:live?(room.phase==='ask'?5500:12000):room.phase==='ask'||room.opening?500:1000;
- const boundary=room.opening?.until||room.autoAt||(room.phase==='ask'&&!room.timedOut&&room.until?(room.illustrated?room.until:room.until-pictureMs):0);
+ const boundary=room.introUntil||room.opening?.until||room.autoAt||(room.phase==='ask'&&!room.timedOut&&room.until?(room.illustrated?room.until:room.until-pictureMs):0);
  if(boundary)delay=Math.min(delay,Math.max(180,boundary-gameNow()+80));
  schedule(delay)
 }
@@ -4786,7 +5089,7 @@ async function poll(){
 function remember(){
  if(!offline)try{sessionStorage.setItem('svoyak.online.v1',JSON.stringify({code:room.code,token}))}catch{}
 }
-function logout(){stopSocket();document.querySelector('.remoteDialog')?.close();closeDesk();clockDelta=0;hallTurn='';activeStage=null;
+function logout(){stopSocket();document.documentElement.dataset.fragment='full';document.querySelector('.remoteDialog')?.close();closeDesk();clockDelta=0;hallTurn='';activeStage=null;
  clearTimeout(watch);room=null;token='';role='host';localGame=null;
  if(!offline){try{sessionStorage.removeItem('svoyak.online.v1')}catch{};history.replaceState(null,'',gameBase.href)}
  menu()
@@ -4811,7 +5114,13 @@ let pendingLocation=null;
  function update(data){
  const show=!room||room.rev<data.state.rev||role!==data.role;
  if(room&&room.rev>data.state.rev)return;
- room=data.state;clockDelta=room.now-Date.now();role=data.role;
+ room=data.state;
+ if(data.role==='host'&&room.paired&&room.style)inkStyle=room.style;
+ if(!offline){
+  for(const [id,title] of room.topics||[]){const q=pack(id)[0];if(!deck[q])deck[q]=[title,'']}
+  if(room.problem)deck[room.current]=room.problem
+ }
+ clockDelta=room.now-Date.now();role=data.role;
  if(room.place&&room.place!==InkStage.place&&(!pendingLocation||role!=='host'))InkStage.setPlace(room.place);token=data.token;remember();if(room.phase==='end'&&!room.paired)stopSocket();else listen(data.channel);tempo();if(show){render();if(role==='host'){projectArt();if(room.opening)readyToOpen()}}
 }
 
@@ -4834,11 +5143,7 @@ async function action(a,b){
  if(a==='private')return privatePanel();
  if(a==='home')return logout();
  if(a==='troupe')return showTroupe();if(a==='rules')return instructions();
- if(a==='topics')return topics();
- if(a==='join')return codePage();
- if(a==='save'){savedOrder25=order25.slice();selected=order25.slice(0,roundCount*5);menu();notify(modeTitle(roundCount));return}
- if(modes.includes(a)){roundCount=modes.indexOf(a)+1;chosen25=null;return fillTopics()}
- if(a.startsWith('pick'))return swapTopic(Number(a.slice(4)));
+ if(shelfActions.has(a))return shelfAction(a,b);
  if(a.startsWith('cat')){
   picked=+a[3];document.querySelectorAll('.portrait').forEach(el=>el.setAttribute('aria-pressed',el===b));describeCat();return
  }
@@ -4864,7 +5169,10 @@ async function action(a,b){
   }
   if(a==='create'||a==='practice'){
    if(offline)return sample();
-   update(await call('create',{ids:selected,place:InkStage.place,act:a==='practice'?'addTests':undefined}));schedule(250);return
+   if(!ownerToken&&isOnline)return needOwner(a);
+   const created=await call('create',{ids:selected,owner:ownerToken,place:InkStage.place,act:a==='practice'?'addTests':undefined});
+   if(created.locked)return needOwner(a);
+   update(created);schedule(250);return
   }
   if(offline){
    if(a==='start')role='host';move(localGame,role,a,room.turn);refreshSample()
@@ -4876,7 +5184,7 @@ async function boot(){
  menu();if(offline)return;
  const query=new URLSearchParams(location.search),presenter=query.get('presenter'),code=presenter||query.get('room');
  let saved;try{saved=JSON.parse(sessionStorage.getItem('svoyak.online.v1'))}catch{}
- if(saved&&(!code||saved.code===code)){
+ if(saved&&!query.has('mine')&&!query.has('practice')&&(!code||saved.code===code)){
   try{
    const fresh=await call('sync',saved);
    if(!presenter||fresh.role==='presenter'||fresh.role==='host'){update(fresh);schedule(250);return}
@@ -4884,6 +5192,7 @@ async function boot(){
  }
  if(presenter)return requestDesk(presenter);
  if(code)return identity(code);
+ if(query.has('mine')){history.replaceState(null,'',gameBase.href);return action('shelf')}
  if(query.has('practice')){history.replaceState(null,'',gameBase.href);return action('practice')}
 }
 boot().catch(e=>{codePage();notify(e.message)});
